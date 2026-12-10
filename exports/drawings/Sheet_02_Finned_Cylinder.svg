@@ -9,4 +9,39 @@
   <g id="IsoView">
 
   </g>
+<g id="TitleBlockMetadata">
+<text x="310" y="28" text-anchor="middle" font-size="14" font-weight="bold" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine</text>
+<text x="310" y="38" text-anchor="middle" font-size="10" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine — Finned Cylinder & Liner</text>
+<text x="310" y="48" text-anchor="middle" font-size="9" font-family="sans-serif">Chandan Kumar | CLERE R&amp;D</text>
+<text x="25" y="285" font-size="9" font-family="monospace">CLERE-DWG-02 | Sheet 2 / 4 | Scale 1:2</text>
+</g>
+<line x1="101.00" y1="172.00" x2="159.00" y2="172.00" stroke="#b00020" stroke-width="0.7"/>
+<polygon points="101.00,172.00 108.00,169.00 108.00,175.00" fill="#b00020"/>
+<polygon points="159.00,172.00 152.00,169.00 152.00,175.00" fill="#b00020"/>
+<text x="130.00" y="163.00" text-anchor="middle" font-size="9" fill="#b00020" font-family="monospace">116.0 mm</text>
+<line x1="169.00" y1="82.00" x2="169.00" y2="162.00" stroke="#b00020" stroke-width="0.7"/>
+<polygon points="169.00,82.00 166.00,89.00 172.00,89.00" fill="#b00020"/>
+<polygon points="169.00,162.00 166.00,155.00 172.00,155.00" fill="#b00020"/>
+<text x="174.00" y="122.00" font-size="9" fill="#b00020" font-family="monospace">160.0 mm</text>
+<text x="130.00" y="184.00" text-anchor="middle" font-size="8" font-family="monospace">Scale 1:2</text>
+<line x1="276.00" y1="121.00" x2="334.00" y2="121.00" stroke="#b00020" stroke-width="0.7"/>
+<polygon points="276.00,121.00 283.00,118.00 283.00,124.00" fill="#b00020"/>
+<polygon points="334.00,121.00 327.00,118.00 327.00,124.00" fill="#b00020"/>
+<text x="305.00" y="112.00" text-anchor="middle" font-size="9" fill="#b00020" font-family="monospace">116.0 mm</text>
+<line x1="344.00" y1="53.00" x2="344.00" y2="111.00" stroke="#b00020" stroke-width="0.7"/>
+<polygon points="344.00,53.00 341.00,60.00 347.00,60.00" fill="#b00020"/>
+<polygon points="344.00,111.00 341.00,104.00 347.00,104.00" fill="#b00020"/>
+<text x="349.00" y="82.00" font-size="9" fill="#b00020" font-family="monospace">116.0 mm</text>
+<text x="305.00" y="133.00" text-anchor="middle" font-size="8" font-family="monospace">Scale 1:2</text>
+<rect x="275.00" y="200.00" width="130.00" height="39.00" fill="white" fill-opacity="0.85" stroke="black" stroke-width="0.8"/>
+<text x="279.00" y="209.00" font-size="9" font-weight="bold" font-family="sans-serif">PARAMETRIC DIMENSION SCHEDULE</text>
+<line x1="275.00" y1="215.30" x2="405.00" y2="215.30" stroke="black" stroke-width="0.5"/>
+<text x="279.00" y="220.10" font-size="7.5" font-family="monospace">Bore / Liner Wall / Length:</text>
+<text x="349.00" y="220.10" font-size="7.5" font-family="monospace">Ø56.0 / 5.0 / 160.0 mm</text>
+<text x="279.00" y="224.90" font-size="7.5" font-family="monospace">Fin Tip Ø / Thickness / Pitch:</text>
+<text x="349.00" y="224.90" font-size="7.5" font-family="monospace">Ø116.0 / 2.5 / 5.5 mm</text>
+<text x="279.00" y="229.70" font-size="7.5" font-family="monospace">Fin Zone / Outward Shift:</text>
+<text x="349.00" y="229.70" font-size="7.5" font-family="monospace">70.0 / 25.0 mm</text>
+<text x="279.00" y="234.50" font-size="7.5" font-family="monospace">Spark Plug Bore Ø / Offset:</text>
+<text x="349.00" y="234.50" font-size="7.5" font-family="monospace">Ø14.50 / 12.0 mm</text>
 </svg>

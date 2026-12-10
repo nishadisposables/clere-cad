@@ -9,4 +9,41 @@
   <g id="IsoView">
 
   </g>
+<g id="TitleBlockMetadata">
+<text x="310" y="28" text-anchor="middle" font-size="14" font-weight="bold" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine</text>
+<text x="310" y="38" text-anchor="middle" font-size="10" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine — Piston, Shaft & Translator</text>
+<text x="310" y="48" text-anchor="middle" font-size="9" font-family="sans-serif">Chandan Kumar | CLERE R&amp;D</text>
+<text x="25" y="285" font-size="9" font-family="monospace">CLERE-DWG-03 | Sheet 3 / 4 | Scale 1:2.86</text>
+</g>
+<line x1="125.23" y1="218.27" x2="144.77" y2="218.27" stroke="#b00020" stroke-width="0.7"/>
+<polygon points="125.23,218.27 132.23,215.27 132.23,221.27" fill="#b00020"/>
+<polygon points="144.77,218.27 137.77,215.27 137.77,221.27" fill="#b00020"/>
+<text x="135.00" y="209.27" text-anchor="middle" font-size="9" fill="#b00020" font-family="monospace">55.9 mm</text>
+<line x1="154.77" y1="35.73" x2="154.77" y2="208.27" stroke="#b00020" stroke-width="0.7"/>
+<polygon points="154.77,35.73 151.77,42.73 157.77,42.73" fill="#b00020"/>
+<polygon points="154.77,208.27 151.77,201.27 157.77,201.27" fill="#b00020"/>
+<text x="159.77" y="122.00" font-size="9" fill="#b00020" font-family="monospace">493.0 mm</text>
+<text x="135.00" y="230.27" text-anchor="middle" font-size="8" font-family="monospace">Scale 1:2.86</text>
+<line x1="295.23" y1="101.77" x2="314.77" y2="101.77" stroke="#b00020" stroke-width="0.7"/>
+<polygon points="295.23,101.77 302.23,98.77 302.23,104.77" fill="#b00020"/>
+<polygon points="314.77,101.77 307.77,98.77 307.77,104.77" fill="#b00020"/>
+<text x="305.00" y="92.77" text-anchor="middle" font-size="9" fill="#b00020" font-family="monospace">55.9 mm</text>
+<line x1="324.77" y1="72.23" x2="324.77" y2="91.77" stroke="#b00020" stroke-width="0.7"/>
+<polygon points="324.77,72.23 321.77,79.23 327.77,79.23" fill="#b00020"/>
+<polygon points="324.77,91.77 321.77,84.77 327.77,84.77" fill="#b00020"/>
+<text x="329.77" y="82.00" font-size="9" fill="#b00020" font-family="monospace">55.9 mm</text>
+<text x="305.00" y="113.77" text-anchor="middle" font-size="8" font-family="monospace">Scale 1:2.86</text>
+<rect x="275.00" y="200.00" width="130.00" height="43.80" fill="white" fill-opacity="0.85" stroke="black" stroke-width="0.8"/>
+<text x="279.00" y="209.00" font-size="9" font-weight="bold" font-family="sans-serif">PARAMETRIC DIMENSION SCHEDULE</text>
+<line x1="275.00" y1="215.30" x2="405.00" y2="215.30" stroke="black" stroke-width="0.5"/>
+<text x="279.00" y="220.10" font-size="7.5" font-family="monospace">Piston Ø / Length / Clearance:</text>
+<text x="349.00" y="220.10" font-size="7.5" font-family="monospace">Ø55.70 / 48.0 / 0.15 mm</text>
+<text x="279.00" y="224.90" font-size="7.5" font-family="monospace">Coupling Shaft Ø × Length:</text>
+<text x="349.00" y="224.90" font-size="7.5" font-family="monospace">Ø20.0 × 410.0 mm</text>
+<text x="279.00" y="229.70" font-size="7.5" font-family="monospace">Translator Core W × L:</text>
+<text x="349.00" y="229.70" font-size="7.5" font-family="monospace">28.0² × 64.0 mm</text>
+<text x="279.00" y="234.50" font-size="7.5" font-family="monospace">Ceramic Barrier Ø × L:</text>
+<text x="349.00" y="234.50" font-size="7.5" font-family="monospace">Ø28.0 × 18.0 mm</text>
+<text x="279.00" y="239.30" font-size="7.5" font-family="monospace">Magnet Stack:</text>
+<text x="349.00" y="239.30" font-size="7.5" font-family="monospace">3 layers × 2.5 mm (4 poles)</text>
 </svg>

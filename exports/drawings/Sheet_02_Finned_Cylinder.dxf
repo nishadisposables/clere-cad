@@ -227,19 +227,19 @@ TABLE
   2
 LAYER
   5
-A08
+A71
 330
 0
 100
 AcDbSymbolTable
  70
-4
+16
   0
 LAYER
   5
-A09
+A72
 330
-A08
+A71
 100
 AcDbSymbolTableRecord
 100
@@ -255,9 +255,9 @@ CONTINUOUS
   0
 LAYER
   5
-A0A
+A73
 330
-A08
+A71
 100
 AcDbSymbolTableRecord
 100
@@ -273,9 +273,81 @@ CONTINUOUS
   0
 LAYER
   5
-A0B
+A74
 330
-A08
+A71
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+SideView_DistanceX
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+A75
+330
+A71
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+SideView_DistanceY
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+A76
+330
+A71
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+SideView_Diameter
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+A77
+330
+A71
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+SideView_Radius
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+A78
+330
+A71
 100
 AcDbSymbolTableRecord
 100
@@ -291,15 +363,159 @@ CONTINUOUS
   0
 LAYER
   5
-A0C
+A79
 330
-A08
+A71
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+EndView_DistanceX
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+A7A
+330
+A71
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+EndView_DistanceY
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+A7B
+330
+A71
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+EndView_Diameter
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+A7C
+330
+A71
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+EndView_Radius
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+A7D
+330
+A71
 100
 AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
 IsoView
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+A7E
+330
+A71
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+IsoView_DistanceX
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+A7F
+330
+A71
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+IsoView_DistanceY
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+A80
+330
+A71
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+IsoView_Diameter
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+A81
+330
+A71
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+IsoView_Radius
  70
     0
  62
@@ -623,6 +839,150 @@ AcDbBlockTableRecord
   2
 *PAPER_SPACE
   0
+BLOCK_RECORD
+  5
+A09
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*SideView_DistanceX
+  0
+BLOCK_RECORD
+  5
+A13
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*SideView_DistanceY
+  0
+BLOCK_RECORD
+  5
+A1D
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*SideView_Diameter
+  0
+BLOCK_RECORD
+  5
+A25
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*SideView_Radius
+  0
+BLOCK_RECORD
+  5
+A2C
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*EndView_DistanceX
+  0
+BLOCK_RECORD
+  5
+A36
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*EndView_DistanceY
+  0
+BLOCK_RECORD
+  5
+A40
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*EndView_Diameter
+  0
+BLOCK_RECORD
+  5
+A48
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*EndView_Radius
+  0
+BLOCK_RECORD
+  5
+A4F
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*IsoView_DistanceX
+  0
+BLOCK_RECORD
+  5
+A59
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*IsoView_DistanceY
+  0
+BLOCK_RECORD
+  5
+A63
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*IsoView_Diameter
+  0
+BLOCK_RECORD
+  5
+A6B
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*IsoView_Radius
+  0
 ENDTAB
   0
 ENDSEC
@@ -711,11 +1071,2795 @@ AcDbEntity
 100
 AcDbBlockEnd
   0
+BLOCK
+  5
+A0A
+330
+A09
+100
+AcDbEntity
+  8
+SideView_DistanceX
+100
+AcDbBlockBegin
+  2
+*SideView_DistanceX
+ 70
+   1
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*SideView_DistanceX
+  1
+ 
+  0
+LINE
+  5
+A0B
+330
+A09
+100
+AcDbEntity
+  8
+SideView_DistanceX
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+308.5
+ 31
+0
+  0
+LINE
+  5
+A0C
+330
+A09
+100
+AcDbEntity
+  8
+SideView_DistanceX
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+308.5
+ 31
+0
+  0
+LINE
+  5
+A0D
+330
+A09
+100
+AcDbEntity
+  8
+SideView_DistanceX
+100
+AcDbLine
+ 10
+210
+ 20
+308.5
+ 30
+0
+ 11
+210
+ 21
+308.5
+ 31
+0
+  0
+TEXT
+  5
+A0E
+330
+A09
+100
+AcDbEntity
+  8
+SideView_DistanceX
+100
+AcDbText
+ 10
+352
+ 20
+308.5
+ 30
+0
+ 40
+3.5
+  1
+0
+  7
+STANDARD
+ 72
+1
+ 11
+352
+ 21
+308.5
+ 31
+0
+100
+AcDbText
+  0
+SOLID
+  5
+A0F
+330
+A09
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+205
+ 20
+308.917
+ 30
+0
+ 11
+205
+ 21
+308.083
+ 31
+0
+ 12
+210
+ 22
+308.5
+ 32
+0
+ 13
+210
+ 23
+308.5
+ 33
+0
+  0
+SOLID
+  5
+A10
+330
+A09
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+215
+ 20
+308.917
+ 30
+0
+ 11
+215
+ 21
+308.083
+ 31
+0
+ 12
+210
+ 22
+308.5
+ 32
+0
+ 13
+210
+ 23
+308.5
+ 33
+0
+  0
+ENDBLK
+  5
+A11
+330
+A09
+100
+AcDbEntity
+  8
+SideView_DistanceX
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A14
+330
+A13
+100
+AcDbEntity
+  8
+SideView_DistanceY
+100
+AcDbBlockBegin
+  2
+*SideView_DistanceY
+ 70
+   1
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*SideView_DistanceY
+  1
+ 
+  0
+LINE
+  5
+A15
+330
+A13
+100
+AcDbEntity
+  8
+SideView_DistanceY
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+352
+ 21
+148.5
+ 31
+0
+  0
+LINE
+  5
+A16
+330
+A13
+100
+AcDbEntity
+  8
+SideView_DistanceY
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+352
+ 21
+148.5
+ 31
+0
+  0
+LINE
+  5
+A17
+330
+A13
+100
+AcDbEntity
+  8
+SideView_DistanceY
+100
+AcDbLine
+ 10
+352
+ 20
+148.5
+ 30
+0
+ 11
+352
+ 21
+148.5
+ 31
+0
+  0
+TEXT
+  5
+A18
+330
+A13
+100
+AcDbEntity
+  8
+SideView_DistanceY
+100
+AcDbText
+ 10
+352
+ 20
+308.5
+ 30
+0
+ 40
+3.5
+  1
+0
+  7
+STANDARD
+ 72
+1
+ 11
+352
+ 21
+308.5
+ 31
+0
+100
+AcDbText
+  0
+SOLID
+  5
+A19
+330
+A13
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+352.417
+ 20
+143.5
+ 30
+0
+ 11
+351.583
+ 21
+143.5
+ 31
+0
+ 12
+352
+ 22
+148.5
+ 32
+0
+ 13
+352
+ 23
+148.5
+ 33
+0
+  0
+SOLID
+  5
+A1A
+330
+A13
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+352.417
+ 20
+153.5
+ 30
+0
+ 11
+351.583
+ 21
+153.5
+ 31
+0
+ 12
+352
+ 22
+148.5
+ 32
+0
+ 13
+352
+ 23
+148.5
+ 33
+0
+  0
+ENDBLK
+  5
+A1B
+330
+A13
+100
+AcDbEntity
+  8
+SideView_DistanceY
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A1E
+330
+A1D
+100
+AcDbEntity
+  8
+SideView_Diameter
+100
+AcDbBlockBegin
+  2
+*SideView_Diameter
+ 70
+   1
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*SideView_Diameter
+  1
+ 
+  0
+LINE
+  5
+A1F
+330
+A1D
+100
+AcDbEntity
+  8
+SideView_Diameter
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+  0
+TEXT
+  5
+A20
+330
+A1D
+100
+AcDbEntity
+  8
+SideView_Diameter
+100
+AcDbText
+ 10
+352
+ 20
+308.5
+ 30
+0
+ 40
+3.5
+  1
+⌀0
+  7
+STANDARD
+ 72
+1
+ 11
+352
+ 21
+308.5
+ 31
+0
+100
+AcDbText
+  0
+SOLID
+  5
+A21
+330
+A1D
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+ 12
+210
+ 22
+148.5
+ 32
+0
+ 13
+210
+ 23
+148.5
+ 33
+0
+  0
+SOLID
+  5
+A22
+330
+A1D
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+ 12
+210
+ 22
+148.5
+ 32
+0
+ 13
+210
+ 23
+148.5
+ 33
+0
+  0
+ENDBLK
+  5
+A23
+330
+A1D
+100
+AcDbEntity
+  8
+SideView_Diameter
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A26
+330
+A25
+100
+AcDbEntity
+  8
+SideView_Radius
+100
+AcDbBlockBegin
+  2
+*SideView_Radius
+ 70
+   1
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*SideView_Radius
+  1
+ 
+  0
+LINE
+  5
+A27
+330
+A25
+100
+AcDbEntity
+  8
+SideView_Radius
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+  0
+TEXT
+  5
+A28
+330
+A25
+100
+AcDbEntity
+  8
+SideView_Radius
+100
+AcDbText
+ 10
+352
+ 20
+308.5
+ 30
+0
+ 40
+3.5
+  1
+R0
+  7
+STANDARD
+ 72
+1
+ 11
+352
+ 21
+308.5
+ 31
+0
+100
+AcDbText
+  0
+SOLID
+  5
+A29
+330
+A25
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+ 12
+210
+ 22
+148.5
+ 32
+0
+ 13
+210
+ 23
+148.5
+ 33
+0
+  0
+ENDBLK
+  5
+A2A
+330
+A25
+100
+AcDbEntity
+  8
+SideView_Radius
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A2D
+330
+A2C
+100
+AcDbEntity
+  8
+EndView_DistanceX
+100
+AcDbBlockBegin
+  2
+*EndView_DistanceX
+ 70
+   1
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*EndView_DistanceX
+  1
+ 
+  0
+LINE
+  5
+A2E
+330
+A2C
+100
+AcDbEntity
+  8
+EndView_DistanceX
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+348.5
+ 31
+0
+  0
+LINE
+  5
+A2F
+330
+A2C
+100
+AcDbEntity
+  8
+EndView_DistanceX
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+348.5
+ 31
+0
+  0
+LINE
+  5
+A30
+330
+A2C
+100
+AcDbEntity
+  8
+EndView_DistanceX
+100
+AcDbLine
+ 10
+210
+ 20
+348.5
+ 30
+0
+ 11
+210
+ 21
+348.5
+ 31
+0
+  0
+TEXT
+  5
+A31
+330
+A2C
+100
+AcDbEntity
+  8
+EndView_DistanceX
+100
+AcDbText
+ 10
+527
+ 20
+348.5
+ 30
+0
+ 40
+3.5
+  1
+0
+  7
+STANDARD
+ 72
+1
+ 11
+527
+ 21
+348.5
+ 31
+0
+100
+AcDbText
+  0
+SOLID
+  5
+A32
+330
+A2C
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+205
+ 20
+348.917
+ 30
+0
+ 11
+205
+ 21
+348.083
+ 31
+0
+ 12
+210
+ 22
+348.5
+ 32
+0
+ 13
+210
+ 23
+348.5
+ 33
+0
+  0
+SOLID
+  5
+A33
+330
+A2C
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+215
+ 20
+348.917
+ 30
+0
+ 11
+215
+ 21
+348.083
+ 31
+0
+ 12
+210
+ 22
+348.5
+ 32
+0
+ 13
+210
+ 23
+348.5
+ 33
+0
+  0
+ENDBLK
+  5
+A34
+330
+A2C
+100
+AcDbEntity
+  8
+EndView_DistanceX
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A37
+330
+A36
+100
+AcDbEntity
+  8
+EndView_DistanceY
+100
+AcDbBlockBegin
+  2
+*EndView_DistanceY
+ 70
+   1
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*EndView_DistanceY
+  1
+ 
+  0
+LINE
+  5
+A38
+330
+A36
+100
+AcDbEntity
+  8
+EndView_DistanceY
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+527
+ 21
+148.5
+ 31
+0
+  0
+LINE
+  5
+A39
+330
+A36
+100
+AcDbEntity
+  8
+EndView_DistanceY
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+527
+ 21
+148.5
+ 31
+0
+  0
+LINE
+  5
+A3A
+330
+A36
+100
+AcDbEntity
+  8
+EndView_DistanceY
+100
+AcDbLine
+ 10
+527
+ 20
+148.5
+ 30
+0
+ 11
+527
+ 21
+148.5
+ 31
+0
+  0
+TEXT
+  5
+A3B
+330
+A36
+100
+AcDbEntity
+  8
+EndView_DistanceY
+100
+AcDbText
+ 10
+527
+ 20
+348.5
+ 30
+0
+ 40
+3.5
+  1
+0
+  7
+STANDARD
+ 72
+1
+ 11
+527
+ 21
+348.5
+ 31
+0
+100
+AcDbText
+  0
+SOLID
+  5
+A3C
+330
+A36
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+527.417
+ 20
+143.5
+ 30
+0
+ 11
+526.583
+ 21
+143.5
+ 31
+0
+ 12
+527
+ 22
+148.5
+ 32
+0
+ 13
+527
+ 23
+148.5
+ 33
+0
+  0
+SOLID
+  5
+A3D
+330
+A36
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+527.417
+ 20
+153.5
+ 30
+0
+ 11
+526.583
+ 21
+153.5
+ 31
+0
+ 12
+527
+ 22
+148.5
+ 32
+0
+ 13
+527
+ 23
+148.5
+ 33
+0
+  0
+ENDBLK
+  5
+A3E
+330
+A36
+100
+AcDbEntity
+  8
+EndView_DistanceY
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A41
+330
+A40
+100
+AcDbEntity
+  8
+EndView_Diameter
+100
+AcDbBlockBegin
+  2
+*EndView_Diameter
+ 70
+   1
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*EndView_Diameter
+  1
+ 
+  0
+LINE
+  5
+A42
+330
+A40
+100
+AcDbEntity
+  8
+EndView_Diameter
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+  0
+TEXT
+  5
+A43
+330
+A40
+100
+AcDbEntity
+  8
+EndView_Diameter
+100
+AcDbText
+ 10
+527
+ 20
+348.5
+ 30
+0
+ 40
+3.5
+  1
+⌀0
+  7
+STANDARD
+ 72
+1
+ 11
+527
+ 21
+348.5
+ 31
+0
+100
+AcDbText
+  0
+SOLID
+  5
+A44
+330
+A40
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+ 12
+210
+ 22
+148.5
+ 32
+0
+ 13
+210
+ 23
+148.5
+ 33
+0
+  0
+SOLID
+  5
+A45
+330
+A40
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+ 12
+210
+ 22
+148.5
+ 32
+0
+ 13
+210
+ 23
+148.5
+ 33
+0
+  0
+ENDBLK
+  5
+A46
+330
+A40
+100
+AcDbEntity
+  8
+EndView_Diameter
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A49
+330
+A48
+100
+AcDbEntity
+  8
+EndView_Radius
+100
+AcDbBlockBegin
+  2
+*EndView_Radius
+ 70
+   1
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*EndView_Radius
+  1
+ 
+  0
+LINE
+  5
+A4A
+330
+A48
+100
+AcDbEntity
+  8
+EndView_Radius
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+  0
+TEXT
+  5
+A4B
+330
+A48
+100
+AcDbEntity
+  8
+EndView_Radius
+100
+AcDbText
+ 10
+527
+ 20
+348.5
+ 30
+0
+ 40
+3.5
+  1
+R0
+  7
+STANDARD
+ 72
+1
+ 11
+527
+ 21
+348.5
+ 31
+0
+100
+AcDbText
+  0
+SOLID
+  5
+A4C
+330
+A48
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+ 12
+210
+ 22
+148.5
+ 32
+0
+ 13
+210
+ 23
+148.5
+ 33
+0
+  0
+ENDBLK
+  5
+A4D
+330
+A48
+100
+AcDbEntity
+  8
+EndView_Radius
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A50
+330
+A4F
+100
+AcDbEntity
+  8
+IsoView_DistanceX
+100
+AcDbBlockBegin
+  2
+*IsoView_DistanceX
+ 70
+   1
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*IsoView_DistanceX
+  1
+ 
+  0
+LINE
+  5
+A51
+330
+A4F
+100
+AcDbEntity
+  8
+IsoView_DistanceX
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+258.5
+ 31
+0
+  0
+LINE
+  5
+A52
+330
+A4F
+100
+AcDbEntity
+  8
+IsoView_DistanceX
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+258.5
+ 31
+0
+  0
+LINE
+  5
+A53
+330
+A4F
+100
+AcDbEntity
+  8
+IsoView_DistanceX
+100
+AcDbLine
+ 10
+210
+ 20
+258.5
+ 30
+0
+ 11
+210
+ 21
+258.5
+ 31
+0
+  0
+TEXT
+  5
+A54
+330
+A4F
+100
+AcDbEntity
+  8
+IsoView_DistanceX
+100
+AcDbText
+ 10
+527
+ 20
+258.5
+ 30
+0
+ 40
+3.5
+  1
+0
+  7
+STANDARD
+ 72
+1
+ 11
+527
+ 21
+258.5
+ 31
+0
+100
+AcDbText
+  0
+SOLID
+  5
+A55
+330
+A4F
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+205
+ 20
+258.917
+ 30
+0
+ 11
+205
+ 21
+258.083
+ 31
+0
+ 12
+210
+ 22
+258.5
+ 32
+0
+ 13
+210
+ 23
+258.5
+ 33
+0
+  0
+SOLID
+  5
+A56
+330
+A4F
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+215
+ 20
+258.917
+ 30
+0
+ 11
+215
+ 21
+258.083
+ 31
+0
+ 12
+210
+ 22
+258.5
+ 32
+0
+ 13
+210
+ 23
+258.5
+ 33
+0
+  0
+ENDBLK
+  5
+A57
+330
+A4F
+100
+AcDbEntity
+  8
+IsoView_DistanceX
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A5A
+330
+A59
+100
+AcDbEntity
+  8
+IsoView_DistanceY
+100
+AcDbBlockBegin
+  2
+*IsoView_DistanceY
+ 70
+   1
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*IsoView_DistanceY
+  1
+ 
+  0
+LINE
+  5
+A5B
+330
+A59
+100
+AcDbEntity
+  8
+IsoView_DistanceY
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+527
+ 21
+148.5
+ 31
+0
+  0
+LINE
+  5
+A5C
+330
+A59
+100
+AcDbEntity
+  8
+IsoView_DistanceY
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+527
+ 21
+148.5
+ 31
+0
+  0
+LINE
+  5
+A5D
+330
+A59
+100
+AcDbEntity
+  8
+IsoView_DistanceY
+100
+AcDbLine
+ 10
+527
+ 20
+148.5
+ 30
+0
+ 11
+527
+ 21
+148.5
+ 31
+0
+  0
+TEXT
+  5
+A5E
+330
+A59
+100
+AcDbEntity
+  8
+IsoView_DistanceY
+100
+AcDbText
+ 10
+527
+ 20
+258.5
+ 30
+0
+ 40
+3.5
+  1
+0
+  7
+STANDARD
+ 72
+1
+ 11
+527
+ 21
+258.5
+ 31
+0
+100
+AcDbText
+  0
+SOLID
+  5
+A5F
+330
+A59
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+527.417
+ 20
+143.5
+ 30
+0
+ 11
+526.583
+ 21
+143.5
+ 31
+0
+ 12
+527
+ 22
+148.5
+ 32
+0
+ 13
+527
+ 23
+148.5
+ 33
+0
+  0
+SOLID
+  5
+A60
+330
+A59
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+527.417
+ 20
+153.5
+ 30
+0
+ 11
+526.583
+ 21
+153.5
+ 31
+0
+ 12
+527
+ 22
+148.5
+ 32
+0
+ 13
+527
+ 23
+148.5
+ 33
+0
+  0
+ENDBLK
+  5
+A61
+330
+A59
+100
+AcDbEntity
+  8
+IsoView_DistanceY
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A64
+330
+A63
+100
+AcDbEntity
+  8
+IsoView_Diameter
+100
+AcDbBlockBegin
+  2
+*IsoView_Diameter
+ 70
+   1
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*IsoView_Diameter
+  1
+ 
+  0
+LINE
+  5
+A65
+330
+A63
+100
+AcDbEntity
+  8
+IsoView_Diameter
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+  0
+TEXT
+  5
+A66
+330
+A63
+100
+AcDbEntity
+  8
+IsoView_Diameter
+100
+AcDbText
+ 10
+527
+ 20
+258.5
+ 30
+0
+ 40
+3.5
+  1
+⌀0
+  7
+STANDARD
+ 72
+1
+ 11
+527
+ 21
+258.5
+ 31
+0
+100
+AcDbText
+  0
+SOLID
+  5
+A67
+330
+A63
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+ 12
+210
+ 22
+148.5
+ 32
+0
+ 13
+210
+ 23
+148.5
+ 33
+0
+  0
+SOLID
+  5
+A68
+330
+A63
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+ 12
+210
+ 22
+148.5
+ 32
+0
+ 13
+210
+ 23
+148.5
+ 33
+0
+  0
+ENDBLK
+  5
+A69
+330
+A63
+100
+AcDbEntity
+  8
+IsoView_Diameter
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A6C
+330
+A6B
+100
+AcDbEntity
+  8
+IsoView_Radius
+100
+AcDbBlockBegin
+  2
+*IsoView_Radius
+ 70
+   1
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*IsoView_Radius
+  1
+ 
+  0
+LINE
+  5
+A6D
+330
+A6B
+100
+AcDbEntity
+  8
+IsoView_Radius
+100
+AcDbLine
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+  0
+TEXT
+  5
+A6E
+330
+A6B
+100
+AcDbEntity
+  8
+IsoView_Radius
+100
+AcDbText
+ 10
+527
+ 20
+258.5
+ 30
+0
+ 40
+3.5
+  1
+R0
+  7
+STANDARD
+ 72
+1
+ 11
+527
+ 21
+258.5
+ 31
+0
+100
+AcDbText
+  0
+SOLID
+  5
+A6F
+330
+A6B
+100
+AcDbEntity
+  8
+0
+ 62
+     0
+100
+AcDbTrace
+ 10
+210
+ 20
+148.5
+ 30
+0
+ 11
+210
+ 21
+148.5
+ 31
+0
+ 12
+210
+ 22
+148.5
+ 32
+0
+ 13
+210
+ 23
+148.5
+ 33
+0
+  0
+ENDBLK
+  5
+A70
+330
+A6B
+100
+AcDbEntity
+  8
+IsoView_Radius
+100
+AcDbBlockEnd
+  0
 ENDSEC
   0
 SECTION
   2
 ENTITIES
+  0
+DIMENSION
+  5
+A08
+330
+A02
+100
+AcDbEntity
+  8
+SideView_DistanceX
+100
+AcDbDimension
+  2
+*SideView_DistanceX
+ 10
+352.000000000
+ 20
+308.500000000
+ 30
+0.000000000
+ 11
+352.000000000
+ 21
+308.500000000
+ 31
+0.000000000
+ 70
+32
+  1
+0
+  3
+STANDARD
+100
+AcDbAlignedDimension
+ 13
+210.000000000
+ 23
+148.500000000
+ 33
+0.000000000
+ 14
+210.000000000
+ 24
+148.500000000
+ 34
+0.000000000
+100
+AcDbRotatedDimension
+  0
+DIMENSION
+  5
+A12
+330
+A02
+100
+AcDbEntity
+  8
+SideView_DistanceY
+100
+AcDbDimension
+  2
+*SideView_DistanceY
+ 10
+352.000000000
+ 20
+308.500000000
+ 30
+0.000000000
+ 11
+352.000000000
+ 21
+308.500000000
+ 31
+0.000000000
+ 70
+32
+  1
+0
+  3
+STANDARD
+100
+AcDbAlignedDimension
+ 13
+210.000000000
+ 23
+148.500000000
+ 33
+0.000000000
+ 14
+210.000000000
+ 24
+148.500000000
+ 34
+0.000000000
+ 50
+90
+100
+AcDbRotatedDimension
+  0
+DIMENSION
+  5
+A1C
+330
+A02
+100
+AcDbEntity
+  8
+SideView_Diameter
+100
+AcDbDimension
+  2
+*SideView_Diameter
+ 10
+210.000000000
+ 20
+148.500000000
+ 30
+0.000000000
+ 11
+352.000000000
+ 21
+308.500000000
+ 31
+0.000000000
+ 70
+3
+  1
+⌀0
+  3
+STANDARD
+100
+AcDbDiametricDimension
+ 15
+210.000000000
+ 25
+148.500000000
+ 35
+0.000000000
+ 40
+0
+  0
+DIMENSION
+  5
+A24
+330
+A02
+100
+AcDbEntity
+  8
+SideView_Radius
+100
+AcDbDimension
+  2
+*SideView_Radius
+ 10
+210.000000000
+ 20
+148.500000000
+ 30
+0.000000000
+ 11
+352.000000000
+ 21
+308.500000000
+ 31
+0.000000000
+ 70
+4
+  1
+R0
+  3
+STANDARD
+100
+AcDbRadialDimension
+ 15
+210.000000000
+ 25
+148.500000000
+ 35
+0.000000000
+ 40
+0
+  0
+DIMENSION
+  5
+A2B
+330
+A02
+100
+AcDbEntity
+  8
+EndView_DistanceX
+100
+AcDbDimension
+  2
+*EndView_DistanceX
+ 10
+527.000000000
+ 20
+348.500000000
+ 30
+0.000000000
+ 11
+527.000000000
+ 21
+348.500000000
+ 31
+0.000000000
+ 70
+32
+  1
+0
+  3
+STANDARD
+100
+AcDbAlignedDimension
+ 13
+210.000000000
+ 23
+148.500000000
+ 33
+0.000000000
+ 14
+210.000000000
+ 24
+148.500000000
+ 34
+0.000000000
+100
+AcDbRotatedDimension
+  0
+DIMENSION
+  5
+A35
+330
+A02
+100
+AcDbEntity
+  8
+EndView_DistanceY
+100
+AcDbDimension
+  2
+*EndView_DistanceY
+ 10
+527.000000000
+ 20
+348.500000000
+ 30
+0.000000000
+ 11
+527.000000000
+ 21
+348.500000000
+ 31
+0.000000000
+ 70
+32
+  1
+0
+  3
+STANDARD
+100
+AcDbAlignedDimension
+ 13
+210.000000000
+ 23
+148.500000000
+ 33
+0.000000000
+ 14
+210.000000000
+ 24
+148.500000000
+ 34
+0.000000000
+ 50
+90
+100
+AcDbRotatedDimension
+  0
+DIMENSION
+  5
+A3F
+330
+A02
+100
+AcDbEntity
+  8
+EndView_Diameter
+100
+AcDbDimension
+  2
+*EndView_Diameter
+ 10
+210.000000000
+ 20
+148.500000000
+ 30
+0.000000000
+ 11
+527.000000000
+ 21
+348.500000000
+ 31
+0.000000000
+ 70
+3
+  1
+⌀0
+  3
+STANDARD
+100
+AcDbDiametricDimension
+ 15
+210.000000000
+ 25
+148.500000000
+ 35
+0.000000000
+ 40
+0
+  0
+DIMENSION
+  5
+A47
+330
+A02
+100
+AcDbEntity
+  8
+EndView_Radius
+100
+AcDbDimension
+  2
+*EndView_Radius
+ 10
+210.000000000
+ 20
+148.500000000
+ 30
+0.000000000
+ 11
+527.000000000
+ 21
+348.500000000
+ 31
+0.000000000
+ 70
+4
+  1
+R0
+  3
+STANDARD
+100
+AcDbRadialDimension
+ 15
+210.000000000
+ 25
+148.500000000
+ 35
+0.000000000
+ 40
+0
+  0
+DIMENSION
+  5
+A4E
+330
+A02
+100
+AcDbEntity
+  8
+IsoView_DistanceX
+100
+AcDbDimension
+  2
+*IsoView_DistanceX
+ 10
+527.000000000
+ 20
+258.500000000
+ 30
+0.000000000
+ 11
+527.000000000
+ 21
+258.500000000
+ 31
+0.000000000
+ 70
+32
+  1
+0
+  3
+STANDARD
+100
+AcDbAlignedDimension
+ 13
+210.000000000
+ 23
+148.500000000
+ 33
+0.000000000
+ 14
+210.000000000
+ 24
+148.500000000
+ 34
+0.000000000
+100
+AcDbRotatedDimension
+  0
+DIMENSION
+  5
+A58
+330
+A02
+100
+AcDbEntity
+  8
+IsoView_DistanceY
+100
+AcDbDimension
+  2
+*IsoView_DistanceY
+ 10
+527.000000000
+ 20
+258.500000000
+ 30
+0.000000000
+ 11
+527.000000000
+ 21
+258.500000000
+ 31
+0.000000000
+ 70
+32
+  1
+0
+  3
+STANDARD
+100
+AcDbAlignedDimension
+ 13
+210.000000000
+ 23
+148.500000000
+ 33
+0.000000000
+ 14
+210.000000000
+ 24
+148.500000000
+ 34
+0.000000000
+ 50
+90
+100
+AcDbRotatedDimension
+  0
+DIMENSION
+  5
+A62
+330
+A02
+100
+AcDbEntity
+  8
+IsoView_Diameter
+100
+AcDbDimension
+  2
+*IsoView_Diameter
+ 10
+210.000000000
+ 20
+148.500000000
+ 30
+0.000000000
+ 11
+527.000000000
+ 21
+258.500000000
+ 31
+0.000000000
+ 70
+3
+  1
+⌀0
+  3
+STANDARD
+100
+AcDbDiametricDimension
+ 15
+210.000000000
+ 25
+148.500000000
+ 35
+0.000000000
+ 40
+0
+  0
+DIMENSION
+  5
+A6A
+330
+A02
+100
+AcDbEntity
+  8
+IsoView_Radius
+100
+AcDbDimension
+  2
+*IsoView_Radius
+ 10
+210.000000000
+ 20
+148.500000000
+ 30
+0.000000000
+ 11
+527.000000000
+ 21
+258.500000000
+ 31
+0.000000000
+ 70
+4
+  1
+R0
+  3
+STANDARD
+100
+AcDbRadialDimension
+ 15
+210.000000000
+ 25
+148.500000000
+ 35
+0.000000000
+ 40
+0
   0
 ENDSEC
   0
