@@ -24,6 +24,7 @@ SCRIPTS = [
     SCRIPT_DIR / "04_full_assembly.py",
     SCRIPT_DIR / "06_presentation_motion.py",
     SCRIPT_DIR / "verify.py",
+    SCRIPT_DIR / "09_techdraw_sheets.py",
 ]
 
 SUCCESS_MARKERS = ("Step File Name", "Export done", "[OK]")
@@ -71,3 +72,18 @@ for name, ok, rc in results:
     print(f"{status} {name}{size_kb} exit={rc}")
 
 print("\n" + ("ALL STAGES PASSED" if (results and all_passed and not abort) else "STOP ON FAILURE — see above"))
+
+# --- Drawing-file verification ---
+drawings_dir = SCRIPT_DIR / "exports" / "drawings"
+expected_drawings = [
+    "Sheet_01_Full_Assembly.pdf", "Sheet_01_Full_Assembly.svg", "Sheet_01_Full_Assembly.dxf",
+    "Sheet_02_Finned_Cylinder.pdf", "Sheet_02_Finned_Cylinder.svg", "Sheet_02_Finned_Cylinder.dxf",
+    "Sheet_03_Piston_Shaft_Translator.pdf", "Sheet_03_Piston_Shaft_Translator.svg", "Sheet_03_Piston_Shaft_Translator.dxf",
+    "Sheet_04_Stator_Casing_Exhaust.pdf", "Sheet_04_Stator_Casing_Exhaust.svg", "Sheet_04_Stator_Casing_Exhaust.dxf",
+]
+missing = [f for f in expected_drawings if not (drawings_dir / f).exists() or (drawings_dir / f).stat().st_size == 0]
+if missing:
+    print(f"\n!!! MISSING OR EMPTY DRAWINGS: {missing} !!!")
+    all_passed = False
+else:
+    print("\nAll 12 TechDraw drawing files present and non-empty.")

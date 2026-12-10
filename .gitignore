@@ -2,5 +2,12 @@ __pycache__/
 *.FCBak
 _run*.txt
 *.log
+_*.txt
+gen03.py
+gen04.py
+.clinerules
 exports/*
 !exports/*.step
+!exports/drawings/*.pdf
+!exports/drawings/*.svg
+!exports/drawings/*.dxf
