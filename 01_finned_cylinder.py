@@ -82,7 +82,7 @@ print(f"Finned_Barrel: Volume={barrel_shape.Volume:.2f} mm³, BBox={barrel_shape
 # ── Spark plug radial bores (through-bore at spark plug position) ─────
 # Radial direction: +X for Cylinder_B (no rotation); −X for Cylinder_A (180° Y-rotation applied later).
 # Local coordinates: z=0 inner end, z=liner_length outer end. Bore centre z = spark_bore_z_local.
-spark_bore_radius = PARAMS["spark_bore_radius"]          # 7.25
+spark_bore_radius = spark_plug_thread_diameter / 2.0 + spark_plug_bore_clearance  # 7.25
 bore_axis_radius  = liner_outer_radius - spark_bore_radius  # 33 - 7.25 = 25.75
 bore_cutter      = Part.makeCylinder(spark_bore_radius, 2.0 * liner_outer_radius + 20.0,
                                        App.Vector(bore_axis_radius, 0.0, spark_bore_z_local),
@@ -130,3 +130,4 @@ os.makedirs("exports", exist_ok=True)
 step_path = "exports/01_finned_cylinder.step"
 Part.export([liner_obj, barrel_obj], step_path)
 print(f"Exported STEP to {step_path}")
+
