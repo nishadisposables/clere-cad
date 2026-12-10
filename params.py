@@ -64,6 +64,16 @@ PARAMS = {
     "exhaust_port_length": 26.0,                # short engine-style exhaust stub protruding radially
     "exhaust_port_angle_deg": 0.0,              # pointing along +X (between 45° & 315° rods)
     "exhaust_port_axial_offset_from_outer": 18.0,
+    # ── Spark plug (radial, wall-mounted near outer combustion zone) ─────
+    "spark_plug_thread_diameter": 14.0,          # M14-style plug body Ø (mm)
+    "spark_plug_bore_clearance": 0.25,           # radial clearance; bore Ø = thread Ø + 2×clearance
+    "spark_plug_z_offset_from_outer": 12.0,      # bore centre distance inboard of cylinder outer face (mm)
+    "spark_plug_angle_deg": 0.0,                 # radial direction (0° = +X; Cylinder_A mirrors to −X via 180° Y-rotation)
+    "spark_plug_body_radius": 7.0,               # plug body radius = threadØ/2 (mm)
+    "spark_plug_insulator_radius": 4.0,
+    "spark_plug_electrode_radius": 1.2,
+    "spark_plug_electrode_tip_radius": 23.0,     # radial tip position protruding into bore (mm)
+    "spark_plug_outer_radius": 50.0,             # outer end of plug body/terminal stack (mm)
     # Ignition timing
     "ignition_lead_mm": 3.0,
   # legacy (TDC-side); used only if *_bdc_mode=False
