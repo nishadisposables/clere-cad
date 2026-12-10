@@ -32,13 +32,21 @@ def validate_svg(svg_text):
     except ET.ParseError as e:
         return False, str(e)
 
-# --- Viewport safe zones for A3 landscape (420x297 mm) ---
+# --- A3 Landscape page geometry (mm) ---
+A3_W = 420.0
+A3_H = 297.0
+
+# Sheet border / drawing frame in SVG coords
+BORDER_RECT = {"x": 10.0, "y": 10.0, "w": 400.0, "h": 277.0}
+FRAME_RECT  = {"x": 15.0,  "y": 15.0,  "w": 390.0,  "h": 267.0}
+
+# --- Viewport / zone safe boxes for A3 landscape (non-overlapping) ---
 VIEWPORT_ZONES = {
-    "SideView":   {"x": 18,  "y": 18,   "w": 237, "h": 177},   # left/upper-left
-    "EndView":    {"x": 268, "y": 18,   "w": 134, "h": 94},    # upper-right
-    "IsoView":    {"x": 268, "y": 120,  "w": 134, "h": 82},    # mid-right
-    "SpecBlock":  {"x": 18,  "y": 214,  "w": 267, "h": 65},    # left of title block
-    "TitleBlock": {"x": 290, "y": 214,  "w": 115, "h": 68},    # bottom-right
+    "SideView":   {"x": 22.0, "y": 24.0,   "w": 233.0, "h": 151.0},   # Zone A — main elevation, center (138.5, 99.5)
+    "EndView":    {"x": 270.0, "y": 24.0,   "w": 128.0, "h": 91.0},    # Zone B — upper-right, center (334, 69.5)
+    "IsoView":    {"x": 270.0, "y": 122.0,  "w": 128.0, "h": 76.0},    # Zone C — mid-right, center (334, 160)
+    "SpecBlock":  {"x": 18.0, "y": 205.0,  "w": 237.0, "h": 73.0},    # Zone D — bottom-left specs table
+    "TitleBlock": {"x": 262.0, "y": 205.0,  "w": 140.0, "h": 73.0},    # Zone E — bottom-right title block
 }
 
 SHEETS = [
@@ -52,9 +60,9 @@ SHEETS = [
         "scale": 0.25,
         "scale_text": "1:4",
         "views": [
-            {"name": "SideView", "direction": (0.0, -1.0, 0.0), "x": 125.0, "y": 175.0},
-            {"name": "EndView", "direction": (0.0, 0.0, 1.0), "x": 310.0, "y": 215.0},
-            {"name": "IsoView", "direction": (0.577, -0.577, 0.577), "x": 310.0, "y": 125.0},
+            {"name": "SideView", "direction": (0.0, -1.0, 0.0), "x": 138.5, "y": 99.5},
+            {"name": "EndView", "direction": (0.0, 0.0, 1.0), "x": 334.0, "y": 69.5},
+            {"name": "IsoView", "direction": (0.577, -0.577, 0.577), "x": 334.0, "y": 160.0},
         ],
         "specs": [
             ("Overall Length (End Plates)",
@@ -81,9 +89,9 @@ SHEETS = [
         "scale": 0.5,
         "scale_text": "1:2",
         "views": [
-            {"name": "SideView", "direction": (0.0, -1.0, 0.0), "x": 130.0, "y": 175.0},
-            {"name": "EndView", "direction": (0.0, 0.0, 1.0), "x": 305.0, "y": 215.0},
-            {"name": "IsoView", "direction": (0.577, -0.577, 0.577), "x": 305.0, "y": 125.0},
+            {"name": "SideView", "direction": (0.0, -1.0, 0.0), "x": 138.5, "y": 99.5},
+            {"name": "EndView", "direction": (0.0, 0.0, 1.0), "x": 334.0, "y": 69.5},
+            {"name": "IsoView", "direction": (0.577, -0.577, 0.577), "x": 334.0, "y": 160.0},
         ],
         "specs": [
             ("Bore / Liner Wall / Length",
@@ -106,9 +114,9 @@ SHEETS = [
         "scale": 0.35,
         "scale_text": "1:2.86",
         "views": [
-            {"name": "SideView", "direction": (0.0, -1.0, 0.0), "x": 135.0, "y": 175.0},
-            {"name": "EndView", "direction": (0.0, 0.0, 1.0), "x": 305.0, "y": 215.0},
-            {"name": "IsoView", "direction": (0.577, -0.577, 0.577), "x": 305.0, "y": 125.0},
+            {"name": "SideView", "direction": (0.0, -1.0, 0.0), "x": 138.5, "y": 99.5},
+            {"name": "EndView", "direction": (0.0, 0.0, 1.0), "x": 334.0, "y": 69.5},
+            {"name": "IsoView", "direction": (0.577, -0.577, 0.577), "x": 334.0, "y": 160.0},
         ],
         "specs": [
             ("Piston Ø / Length / Clearance",
@@ -133,9 +141,9 @@ SHEETS = [
         "scale": 0.35,
         "scale_text": "1:2.86",
         "views": [
-            {"name": "SideView", "direction": (0.0, -1.0, 0.0), "x": 135.0, "y": 175.0},
-            {"name": "EndView", "direction": (0.0, 0.0, 1.0), "x": 305.0, "y": 215.0},
-            {"name": "IsoView", "direction": (0.577, -0.577, 0.577), "x": 305.0, "y": 125.0},
+            {"name": "SideView", "direction": (0.0, -1.0, 0.0), "x": 138.5, "y": 99.5},
+            {"name": "EndView", "direction": (0.0, 0.0, 1.0), "x": 334.0, "y": 69.5},
+            {"name": "IsoView", "direction": (0.577, -0.577, 0.577), "x": 334.0, "y": 160.0},
         ],
         "specs": [
             ("Stator Length / Segments",
@@ -261,17 +269,211 @@ def _build_schedule_box_svg(cfg, x=285.0, y=218.0, col_w=130.0):
         ty += row_h
     return lines
 
+# ==============================================================================
+# Deterministic 2D edge projection fallback (fixes blank Sheets 02-04)
+# ==============================================================================
+def _project_edges_2d(shape, vcfg, scale, zone, max_scale_factor=0.75):
+    """
+    Project shape edges onto view plane and return SVG <polyline> strings.
+    Auto-scales to fit within max_scale_factor of zone box, centered at zone center.
+    """
+    import math
+    dir_vec = App.Vector(*vcfg["direction"]).normalize()
+    if vcfg["name"] == "SideView":
+        x_dir = App.Vector(0, 0, 1)
+    else:
+        dot_z = abs(dir_vec.dot(App.Vector(0, 0, 1)))
+        if dot_z > 0.9:
+            fallback = App.Vector(1, 0, 0)
+        else:
+            fallback = dir_vec.normalize()
+        x_dir = fallback.cross(App.Vector(0, 0, 1)).normalize()
+    y_dir = dir_vec.cross(x_dir).normalize()
+    
+    uv_points = []
+    for edge in shape.Edges:
+        try:
+            pts = edge.discretize(Deflection=0.25)
+        except Exception:
+            continue
+        for p in pts:
+            u = p.dot(x_dir)
+            v = p.dot(y_dir)
+            uv_points.append((u, v))
+    
+    if not uv_points:
+        return []
+    
+    us = [p[0] for p in uv_points]
+    vs = [p[1] for p in uv_points]
+    u_min, u_max = min(us), max(us)
+    v_min, v_max = min(vs), max(vs)
+    u_w = u_max - u_min
+    v_h = v_max - v_min
+    if u_w == 0 or v_h == 0:
+        return []
+    
+    zcx = zone["x"] + zone["w"] / 2.0
+    zcy = zone["y"] + zone["h"] / 2.0
+    max_u = zone["w"] * max_scale_factor
+    max_v = zone["h"] * max_scale_factor
+    
+    fit_u = max_u / u_w
+    fit_v = max_v / v_h
+    fit = min(fit_u, fit_v, scale)
+    
+    u_mid = (u_min + u_max) / 2.0
+    v_mid = (v_min + v_max) / 2.0
+    
+    lines = []
+    for edge in shape.Edges:
+        try:
+            pts = edge.discretize(Deflection=0.25)
+        except Exception:
+            continue
+        if len(pts) < 2:
+            continue
+        poly_pts = []
+        for p in pts:
+            u = p.dot(x_dir)
+            v = p.dot(y_dir)
+            u_svg = zcx + (u - u_mid) * fit
+            v_svg = zcy + (v - v_mid) * fit * -1
+            poly_pts.append(f"{u_svg:.2f},{v_svg:.2f}")
+        if len(poly_pts) >= 2:
+            lines.append(f'<polyline points=" {" ".join(poly_pts)} " stroke="#111111" stroke-width="0.35" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    
+    return lines
+
+
+# ==============================================================================
+# Compact 2-col spec block inside Zone D (SpecBlock)
+# ==============================================================================
+def _build_spec_block_svg(cfg, zone):
+    """Build compact 2-column parametric dimension schedule."""
+    specs = cfg["specs"]
+    row_h = 4.8
+    header_h = 7.0
+    pad = 4.0
+    x = zone["x"]
+    y = zone["y"]
+    w = zone["w"]
+    h = zone["h"]
+    n_rows = len(specs) + 1
+    box_h = header_h + n_rows * row_h + pad * 2
+    box_h = min(box_h, h - 2*pad)
+    lines = []
+    lines.append('<g id="spec-block">')
+    lines.append(f'  <rect x="{x+pad:.2f}" y="{y+pad:.2f}" width="{w-2*pad:.2f}" height="{box_h:.2f}" fill="white" fill-opacity="0.9" stroke="#999" stroke-width="0.4"/>')
+    ty = y + pad + 5
+    lines.append(f'  <text x="{x+pad+2:.2f}" y="{ty:.2f}" font-size="3.5" font-weight="bold" font-family="sans-serif">{escape_xml("PARAMETRIC DIMENSION SCHEDULE")}</text>')
+    ty += row_h + 1.0
+    lines.append(f'  <line x1="{x+pad:.2f}" y1="{ty:.2f}" x2="{x+w-pad:.2f}" y2="{ty:.2f}" stroke="#999" stroke-width="0.3"/>')
+    ty += row_h
+    for label, val in specs:
+        if ty > y + h - pad - 3:
+            break
+        lines.append(f'  <text x="{x+pad+1:.2f}" y="{ty:.2f}" font-size="3.1" font-family="monospace">{escape_xml(label)}:</text>')
+        lines.append(f'  <text x="{x+pad+75:.2f}" y="{ty:.2f}" font-size="3.1" font-family="monospace">{escape_xml(val)}</text>')
+        ty += row_h
+    lines.append('</g>')
+    return '\n'.join(lines)
+
+
+# ==============================================================================
+# ISO title block grid inside Zone E (TitleBlock)
+# ==============================================================================
+def _build_title_block_svg(cfg, zone):
+    """Build ISO-A3 title block with header + 7-row grid."""
+    x = zone["x"]
+    y = zone["y"]
+    w = zone["w"]
+    h = zone["h"]
+    pad = 4.0
+    col1_w = w * 0.38
+    col2_w = w * 0.58
+    row_h = 6.2
+    lines = []
+    lines.append('<g id="title-block">')
+    lines.append(f'  <rect x="{x+pad:.2f}" y="{y+pad:.2f}" width="{w-2*pad:.2f}" height="{h-2*pad:.2f}" fill="white" fill-opacity="0.95" stroke="#000" stroke-width="0.5"/>')
+    ty = y + pad + 5.5
+    lines.append(f'  <text x="{x+pad+2:.2f}" y="{ty:.2f}" font-size="4.2" font-weight="bold" font-family="sans-serif">{escape_xml("CLERE 3 kW Coupled Linear Engine")}</text>')
+    ty += 5.5
+    lines.append(f'  <text x="{x+pad+2:.2f}" y="{ty:.2f}" font-size="3.3" font-family="sans-serif">{escape_xml(cfg["title"])}</text>')
+    ty += 6.0
+    lines.append(f'  <line x1="{x+pad:.2f}" y1="{ty:.2f}" x2="{x+w-pad:.2f}" y2="{ty:.2f}" stroke="#000" stroke-width="0.4"/>')
+    ty += row_h
+    rows = [
+        ("Drawing No.", cfg["drawing_no"]),
+        ("Drawn By", "Chandan Kumar"),
+        ("Org.", "CLERE R&D"),
+        ("Scale", cfg["scale_text"]),
+        ("Sheet", cfg["sheet_label"]),
+        ("Units", "mm (ISO)"),
+        ("Date", datetime.date.today().isoformat()),
+    ]
+    for label, val in rows:
+        if ty > y + h - pad - 2:
+            break
+        lines.append(f'  <text x="{x+pad+1:.2f}" y="{ty:.2f}" font-size="3.1" font-family="sans-serif">{escape_xml(label)}:</text>')
+        lines.append(f'  <text x="{x+pad+col1_w:.2f}" y="{ty:.2f}" font-size="3.1" font-family="monospace">{escape_xml(val)}</text>')
+        ty += row_h
+        lines.append(f'  <line x1="{x+pad:.2f}" y1="{ty:.2f}" x2="{x+w-pad:.2f}" y2="{ty:.2f}" stroke="#ccc" stroke-width="0.2"/>')
+    lines.append('</g>')
+    return '\n'.join(lines)
+
+
+# ==============================================================================
+# Full A3 SVG assembly: border, frame, clip defs, view groups, zones
+# ==============================================================================
+def _build_a3_svg(parts, cfg, shape, view_objects):
+    style_block = (
+        '<style type="text/css"><![CDATA['
+        '@page { size: 420mm 297mm; margin: 0; }'
+        'svg { width: 420mm; height: 297mm; display: block; }'
+        ']]></style>'
+    )
+    border = f'<rect x="{BORDER_RECT["x"]:.2f}" y="{BORDER_RECT["y"]:.2f}" width="{BORDER_RECT["w"]:.2f}" height="{BORDER_RECT["h"]:.2f}" fill="none" stroke="#000" stroke-width="0.5"/>'
+    frame = f'<rect x="{FRAME_RECT["x"]:.2f}" y="{FRAME_RECT["y"]:.2f}" width="{FRAME_RECT["w"]:.2f}" height="{FRAME_RECT["h"]:.2f}" fill="none" stroke="#888" stroke-width="0.3"/>'
+    clip_defs = ['<defs>']
+    for vname, zone in VIEWPORT_ZONES.items():
+        cx, cy, cw, ch = zone["x"], zone["y"], zone["w"], zone["h"]
+        clip_defs.append(f'  <clipPath id="viewport_{vname}"><rect x="{cx:.2f}" y="{cy:.2f}" width="{cw:.2f}" height="{ch:.2f}" /></clipPath>')
+    clip_defs.append('</defs>')
+    view_groups = []
+    for vname, inner in parts:
+        zone = VIEWPORT_ZONES.get(vname)
+        if zone:
+            view_groups.append(f'  <g id="{vname}" clip-path="url(#viewport_{vname})">\n{inner}\n  </g>')
+        else:
+            view_groups.append(f'  <g id="{vname}">\n{inner}\n  </g>')
+    spec_zone = VIEWPORT_ZONES["SpecBlock"]
+    spec_svg = _build_spec_block_svg(cfg, spec_zone)
+    title_zone = VIEWPORT_ZONES["TitleBlock"]
+    title_svg = _build_title_block_svg(cfg, title_zone)
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{int(A3_W)}mm" height="{int(A3_H)}mm" viewBox="0 0 {int(A3_W)} {int(A3_H)}">\n'
+        f'{style_block}\n'
+        f'{border}\n'
+        f'{frame}\n'
+        + '\n'.join(clip_defs) + '\n'
+        + '\n'.join(view_groups) + '\n'
+        + spec_svg + '\n'
+        + title_svg + '\n'
+        '</svg>\n'
+    )
+    return svg
+
+
 def _embed_svg_measurements(svg_text, shape, cfg, view_objects):
+    """
+    Inject dimension callouts only (title block & spec block are drawn by _build_a3_svg).
+    Dimensions are placed 10mm outside the projected view bbox (outside geometry).
+    IsoView: no dimension arrows (title + scale only).
+    """
     bbox = shape.BoundBox
     scale = cfg["scale"]
     extras = []
-    extras.append('<g id="TitleBlockMetadata">')
-    extras.append(f'<text x="310" y="28" text-anchor="middle" font-size="14" font-weight="bold" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine</text>')
-    extras.append(f'<text x="310" y="38" text-anchor="middle" font-size="10" font-family="sans-serif">{escape_xml(cfg["title"])}</text>')
-    extras.append(f'<text x="310" y="48" text-anchor="middle" font-size="9" font-family="sans-serif">Chandan Kumar | CLERE R&amp;D</text>')
-    label = escape_xml(cfg["drawing_no"]) + " | Sheet " + escape_xml(cfg["sheet_label"]) + " | Scale " + escape_xml(cfg["scale_text"])
-    extras.append(f'<text x="25" y="285" font-size="9" font-family="monospace">{label}</text>')
-    extras.append('</g>')
     for vcfg in cfg["views"]:
         if vcfg["name"] not in ("SideView", "EndView"):
             continue
@@ -285,7 +487,7 @@ def _embed_svg_measurements(svg_text, shape, cfg, view_objects):
         dim_x = cx + proj["width"] / 2.0 + 10.0
         extras.extend(_svg_dim_vertical(dim_x, cy_svg, proj["height"], escape_xml(f"{h_mm:.1f} mm")))
         extras.append(f'<text x="{cx:.2f}" y="{dim_y + 12:.2f}" text-anchor="middle" font-size="8" font-family="monospace">Scale {escape_xml(cfg["scale_text"])}</text>')
-    extras.extend(_build_schedule_box_svg(cfg, x=275.0, y=200.0))
+    # No schedule box here — spec block is drawn in Zone D by _build_a3_svg
     # Normalize and validate SVG before injection
     svg_text = normalize_svg_fragment(svg_text)
     valid, err = validate_svg(svg_text)
@@ -365,13 +567,33 @@ def build_all_sheets():
                 view.XDirection = x_dir
             except Exception:
                 pass
+            # Force SideView XDirection to (0,0,1) so Z-axis runs horizontally across A3 width
+            if vcfg["name"] == "SideView":
+                try:
+                    view.XDirection = App.Vector(0, 0, 1)
+                except Exception:
+                    pass
             view.Scale = cfg["scale"]
             view.X = vcfg["x"]
             view.Y = vcfg["y"]
+            # Hidden-line policy: clean visible contours on Side/Iso, keep hard hidden on EndView only
             if hasattr(view, "HardHidden"):
-                view.HardHidden = True
-            elif hasattr(view, "ShowHiddenLines"):
-                view.ShowHiddenLines = True
+                view.HardHidden = (name == "EndView")
+            if hasattr(view, "SmoothVisible"):
+                try:
+                    view.SmoothVisible = False
+                except Exception:
+                    pass
+            if hasattr(view, "SeamVisible"):
+                try:
+                    view.SeamVisible = False
+                except Exception:
+                    pass
+            if hasattr(view, "ShowHiddenLines"):
+                try:
+                    view.ShowHiddenLines = (name == "EndView")
+                except Exception:
+                    pass
             page.addView(view)
             view_objects.append(view)
             doc.recompute()
@@ -464,16 +686,23 @@ def _export_sheet_outputs(page, view_objects, out_dir, doc_name, shape, cfg):
             inner = TechDraw.viewPartAsSvg(v) or ""
         except Exception:
             inner = ""
-        inner = re.sub(r"^\s*<svg[^>]*>\s*", "", inner, flags=re.S)
-        inner = re.sub(r"\s*</svg>\s*$", "", inner, flags=re.S)
-        parts.append(f'  <g id="{v.Name}">\n{inner}\n  </g>')
-    combined = (
-        '<svg xmlns="http://www.w3.org/2000/svg"\n'
-        '     width="420mm" height="297mm" viewBox="0 0 420 297">\n'
-        + "\n".join(parts)
-        + "\n</svg>\n"
-    )
-    # Inject explicit measurement layer (dimension lines + schedule box)
+        inner = normalize_svg_fragment(inner)
+        vcfg = next((c for c in cfg["views"] if c["name"] == v.Name), None)
+        # If TechDraw returned 0 paths (Sheets 02-04 headless), use deterministic edge projector
+        n_paths = len(re.findall(r"<path", inner))
+        if n_paths == 0 and vcfg is not None:
+            zone = VIEWPORT_ZONES.get(v.Name)
+            if zone:
+                try:
+                    inner = "\n".join(_project_edges_2d(shape, vcfg, cfg["scale"], zone))
+                except Exception as _ex:
+                    print(f"  [WARN] edge projector failed for {v.Name}: {_ex}")
+                    inner = ""
+        parts.append((v.Name, inner))
+    
+    # Build full A3 SVG with border, frame, clips, specs, title block
+    combined = _build_a3_svg(parts, cfg, shape, view_objects)
+    # Inject explicit measurement layer (dimension lines — now zone-aware)
     combined = _embed_svg_measurements(combined, shape, cfg, view_objects)
     svg_path.write_text(combined, encoding="utf-8")
 
