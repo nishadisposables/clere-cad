@@ -3566,24 +3566,24 @@
 <text x="310" y="48" text-anchor="middle" font-size="9" font-family="sans-serif">Chandan Kumar | CLERE R&amp;D</text>
 <text x="25" y="285" font-size="9" font-family="monospace">CLERE-DWG-01 | Sheet 1 / 4 | Scale 1:4</text>
 </g>
-<line x1="48.75" y1="210.12" x2="201.25" y2="210.12" stroke="#b00020" stroke-width="0.7"/>
-<polygon points="48.75,210.12 55.75,207.12 55.75,213.12" fill="#b00020"/>
-<polygon points="201.25,210.12 194.25,207.12 194.25,213.12" fill="#b00020"/>
-<text x="125.00" y="201.12" text-anchor="middle" font-size="9" fill="#b00020" font-family="monospace">610.0 mm</text>
-<line x1="211.25" y1="43.88" x2="211.25" y2="200.12" stroke="#b00020" stroke-width="0.7"/>
-<polygon points="211.25,43.88 208.25,50.88 214.25,50.88" fill="#b00020"/>
-<polygon points="211.25,200.12 208.25,193.12 214.25,193.12" fill="#b00020"/>
-<text x="216.25" y="122.00" font-size="9" fill="#b00020" font-family="monospace">625.0 mm</text>
-<text x="125.00" y="222.12" text-anchor="middle" font-size="8" font-family="monospace">Scale 1:4</text>
-<line x1="233.75" y1="112.75" x2="386.25" y2="112.75" stroke="#b00020" stroke-width="0.7"/>
-<polygon points="233.75,112.75 240.75,109.75 240.75,115.75" fill="#b00020"/>
-<polygon points="386.25,112.75 379.25,109.75 379.25,115.75" fill="#b00020"/>
-<text x="310.00" y="103.75" text-anchor="middle" font-size="9" fill="#b00020" font-family="monospace">610.0 mm</text>
-<line x1="396.25" y1="61.25" x2="396.25" y2="102.75" stroke="#b00020" stroke-width="0.7"/>
-<polygon points="396.25,61.25 393.25,68.25 399.25,68.25" fill="#b00020"/>
-<polygon points="396.25,102.75 393.25,95.75 399.25,95.75" fill="#b00020"/>
-<text x="401.25" y="82.00" font-size="9" fill="#b00020" font-family="monospace">166.0 mm</text>
-<text x="310.00" y="124.75" text-anchor="middle" font-size="8" font-family="monospace">Scale 1:4</text>
+<line x1="94.76" y1="162.98" x2="155.24" y2="162.98" stroke="#b00020" stroke-width="0.7"/>
+<polygon points="94.76,162.98 101.76,159.98 101.76,165.98" fill="#b00020"/>
+<polygon points="155.24,162.98 148.24,159.98 148.24,165.98" fill="#b00020"/>
+<text x="125.00" y="153.98" text-anchor="middle" font-size="9" fill="#b00020" font-family="monospace">610.0 mm</text>
+<line x1="165.24" y1="91.02" x2="165.24" y2="152.98" stroke="#b00020" stroke-width="0.7"/>
+<polygon points="165.24,91.02 162.24,98.02 168.24,98.02" fill="#b00020"/>
+<polygon points="165.24,152.98 162.24,145.98 168.24,145.98" fill="#b00020"/>
+<text x="170.24" y="122.00" font-size="9" fill="#b00020" font-family="monospace">625.0 mm</text>
+<text x="125.00" y="174.98" text-anchor="middle" font-size="8" font-family="monospace">Scale 1:4</text>
+<line x1="279.76" y1="100.23" x2="340.24" y2="100.23" stroke="#b00020" stroke-width="0.7"/>
+<polygon points="279.76,100.23 286.76,97.23 286.76,103.23" fill="#b00020"/>
+<polygon points="340.24,100.23 333.24,97.23 333.24,103.23" fill="#b00020"/>
+<text x="310.00" y="91.23" text-anchor="middle" font-size="9" fill="#b00020" font-family="monospace">610.0 mm</text>
+<line x1="350.24" y1="73.77" x2="350.24" y2="90.23" stroke="#b00020" stroke-width="0.7"/>
+<polygon points="350.24,73.77 347.24,80.77 353.24,80.77" fill="#b00020"/>
+<polygon points="350.24,90.23 347.24,83.23 353.24,83.23" fill="#b00020"/>
+<text x="355.24" y="82.00" font-size="9" fill="#b00020" font-family="monospace">166.0 mm</text>
+<text x="310.00" y="112.23" text-anchor="middle" font-size="8" font-family="monospace">Scale 1:4</text>
 <rect x="275.00" y="200.00" width="130.00" height="48.60" fill="white" fill-opacity="0.85" stroke="black" stroke-width="0.8"/>
 <text x="279.00" y="209.00" font-size="9" font-weight="bold" font-family="sans-serif">PARAMETRIC DIMENSION SCHEDULE</text>
 <line x1="275.00" y1="215.30" x2="405.00" y2="215.30" stroke="black" stroke-width="0.5"/>

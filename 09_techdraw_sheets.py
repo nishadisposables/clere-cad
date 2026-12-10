@@ -6,9 +6,40 @@ from pathlib import Path
 import FreeCAD as App
 import Part
 import TechDraw
+import xml.sax.saxutils as saxutils
+import xml.etree.ElementTree as ET
 
 sys.path.insert(0, r"C:\CLERE Cad")
 from params import PARAMS
+
+# --- XML escaping helper ---
+def escape_xml(s):
+    return saxutils.escape(str(s), {'"': '&quot;', "'": '&apos;'})
+
+# --- SVG fragment normalization ---
+def normalize_svg_fragment(fragment):
+    if not fragment:
+        return ""
+    fragment = re.sub(r"^\s*<\?xml[^>]*>\s*", "", fragment, flags=re.S)
+    fragment = re.sub(r"^\s*<!DOCTYPE[^>]*>\s*", "", fragment, flags=re.S)
+    return fragment.strip()
+
+# --- Validate SVG with ElementTree ---
+def validate_svg(svg_text):
+    try:
+        ET.fromstring(svg_text)
+        return True, None
+    except ET.ParseError as e:
+        return False, str(e)
+
+# --- Viewport safe zones for A3 landscape (420x297 mm) ---
+VIEWPORT_ZONES = {
+    "SideView":   {"x": 18,  "y": 18,   "w": 237, "h": 177},   # left/upper-left
+    "EndView":    {"x": 268, "y": 18,   "w": 134, "h": 94},    # upper-right
+    "IsoView":    {"x": 268, "y": 120,  "w": 134, "h": 82},    # mid-right
+    "SpecBlock":  {"x": 18,  "y": 214,  "w": 267, "h": 65},    # left of title block
+    "TitleBlock": {"x": 290, "y": 214,  "w": 115, "h": 68},    # bottom-right
+}
 
 SHEETS = [
     {
@@ -225,8 +256,8 @@ def _build_schedule_box_svg(cfg, x=285.0, y=218.0, col_w=130.0):
     lines.append(f'<line x1="{x:.2f}" y1="{ty:.2f}" x2="{x+col_w:.2f}" y2="{ty:.2f}" stroke="black" stroke-width="0.5"/>')
     ty += row_h
     for label, val in specs:
-        lines.append(f'<text x="{x+pad:.2f}" y="{ty:.2f}" font-size="7.5" font-family="monospace">{label}:</text>')
-        lines.append(f'<text x="{x+pad+70:.2f}" y="{ty:.2f}" font-size="7.5" font-family="monospace">{val}</text>')
+        lines.append(f'<text x="{x+pad:.2f}" y="{ty:.2f}" font-size="7.5" font-family="monospace">{escape_xml(label)}:</text>')
+        lines.append(f'<text x="{x+pad+70:.2f}" y="{ty:.2f}" font-size="7.5" font-family="monospace">{escape_xml(val)}</text>')
         ty += row_h
     return lines
 
@@ -236,9 +267,10 @@ def _embed_svg_measurements(svg_text, shape, cfg, view_objects):
     extras = []
     extras.append('<g id="TitleBlockMetadata">')
     extras.append(f'<text x="310" y="28" text-anchor="middle" font-size="14" font-weight="bold" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine</text>')
-    extras.append(f'<text x="310" y="38" text-anchor="middle" font-size="10" font-family="sans-serif">{cfg["title"]}</text>')
+    extras.append(f'<text x="310" y="38" text-anchor="middle" font-size="10" font-family="sans-serif">{escape_xml(cfg["title"])}</text>')
     extras.append(f'<text x="310" y="48" text-anchor="middle" font-size="9" font-family="sans-serif">Chandan Kumar | CLERE R&amp;D</text>')
-    extras.append(f'<text x="25" y="285" font-size="9" font-family="monospace">{cfg["drawing_no"]} | Sheet {cfg["sheet_label"]} | Scale {cfg["scale_text"]}</text>')
+    label = escape_xml(cfg["drawing_no"]) + " | Sheet " + escape_xml(cfg["sheet_label"]) + " | Scale " + escape_xml(cfg["scale_text"])
+    extras.append(f'<text x="25" y="285" font-size="9" font-family="monospace">{label}</text>')
     extras.append('</g>')
     for vcfg in cfg["views"]:
         if vcfg["name"] not in ("SideView", "EndView"):
@@ -249,11 +281,17 @@ def _embed_svg_measurements(svg_text, shape, cfg, view_objects):
         w_mm = proj["width"] / scale if proj["width"] > 0 else 0.0
         h_mm = proj["height"] / scale if proj["height"] > 0 else 0.0
         dim_y = cy_svg + proj["height"] / 2.0 + 10.0
-        extras.extend(_svg_dim_horizontal(cx, dim_y, proj["width"], f"{w_mm:.1f} mm"))
+        extras.extend(_svg_dim_horizontal(cx, dim_y, proj["width"], escape_xml(f"{w_mm:.1f} mm")))
         dim_x = cx + proj["width"] / 2.0 + 10.0
-        extras.extend(_svg_dim_vertical(dim_x, cy_svg, proj["height"], f"{h_mm:.1f} mm"))
-        extras.append(f'<text x="{cx:.2f}" y="{dim_y + 12:.2f}" text-anchor="middle" font-size="8" font-family="monospace">Scale {cfg["scale_text"]}</text>')
+        extras.extend(_svg_dim_vertical(dim_x, cy_svg, proj["height"], escape_xml(f"{h_mm:.1f} mm")))
+        extras.append(f'<text x="{cx:.2f}" y="{dim_y + 12:.2f}" text-anchor="middle" font-size="8" font-family="monospace">Scale {escape_xml(cfg["scale_text"])}</text>')
     extras.extend(_build_schedule_box_svg(cfg, x=275.0, y=200.0))
+    # Normalize and validate SVG before injection
+    svg_text = normalize_svg_fragment(svg_text)
+    valid, err = validate_svg(svg_text)
+    if not valid:
+        print(f"  [WARN] SVG validation failed for {cfg['doc_name']}: {err}")
+    # Inject before closing </svg>
     injection = "\n".join(extras) + "\n"
     if "</svg>" in svg_text:
         svg_text = svg_text.replace("</svg>", injection + "</svg>")
@@ -337,6 +375,18 @@ def build_all_sheets():
             page.addView(view)
             view_objects.append(view)
             doc.recompute()
+            # Auto-fit view scale to clip-zone dimensions (prevent overlap/clipping)
+            proj = _project_bbox(shape.BoundBox, vcfg, cfg["scale"])
+            zone = VIEWPORT_ZONES.get(vcfg["name"])
+            if zone and proj["width"] > 0 and proj["height"] > 0:
+                fit_x = zone["w"] / max(proj["width"], 1e-3)
+                fit_y = zone["h"] / max(proj["height"], 1e-3)
+                fit_scale = min(fit_x, fit_y)
+                if fit_scale < 1.0:
+                    cfg["scale"] = cfg["scale"] * fit_scale
+                    view.Scale = cfg["scale"]
+                    doc.recompute()
+            # For Sheet-01 SideView: clip-path limits visible area; internal edges handled by HLR resolution
 
             # Log per-view geometry edge count
             try:
