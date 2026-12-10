@@ -81,14 +81,36 @@ def _fuse(s1, s2, s3):
 
 # SparkPlug_A: A-body, insulator, electrode. Placed in cylinder barrel near outer end-plate,
 # body from -295.0 to -290.0, insulator -294.0/-291.0, electrode -293.0/-292.0 (clear of end plates at -312.5/-302.5).
+# Radial spark plugs seated in machined cylinder bores (PARAMS-derived).
+_sp_body_r = PARAMS['spark_plug_body_radius']
+_sp_ins_r = PARAMS['spark_plug_insulator_radius']
+_sp_elec_r = PARAMS['spark_plug_electrode_radius']
+_sp_tip = PARAMS['spark_plug_electrode_tip_radius']
+_sp_bore_r = PARAMS['spark_plug_thread_diameter'] / 2.0 + PARAMS['spark_plug_bore_clearance']
+_sp_outer_r = PARAMS['bore_diameter'] / 2.0 + PARAMS['liner_wall']
+_sp_axis_x = _sp_outer_r - _sp_bore_r
+_sp_zB = cylinder_B_inner_z + liner_length - PARAMS['spark_plug_z_offset_from_outer']
+_sp_zA = cylinder_A_inner_z - (liner_length - PARAMS['spark_plug_z_offset_from_outer'])
+def _mk_rad(r, length, x0, z, dirx):
+    return Part.makeCylinder(r, length, App.Vector(x0, 0.0, z), App.Vector(dirx, 0.0, 0.0), 360.0)
+def _build_rad(side):
+    z = _sp_zB if side > 0 else _sp_zA
+    x0 = _sp_axis_x * side
+    tip = _sp_tip * side
+    elen = abs(x0 - tip) * 2.0
+    ebeg = tip + side * (elen / 2.0)
+    elec = _mk_rad(_sp_elec_r, elen, ebeg, z, side)
+    b0 = (x0 - _sp_bore_r) * side
+    b1 = (x0 + _sp_bore_r) * side
+    ilen = abs(b1 - b0)
+    ibeg = (b0 + b1) / 2.0
+    ins = _mk_rad(_sp_ins_r, ilen, z, ibeg, side)
+    body = _mk_rad(_sp_body_r, ilen, z, ibeg, side)
+    return elec.fuse(ins).fuse(body)
 def build_spark_plug_A():
-    """Fused cylinder: body r=6.5, insulator r=4.0, electrode r=1.2."""
-    return _fuse(_cyl(6.5, -295.0, -290.0), _cyl(4.0, -294.0, -291.0), _cyl(1.2, -293.0, -292.0))
-
+    return _build_rad(-1)
 def build_spark_plug_B():
-    """Fused cylinder: body r=6.5, insulator r=4.0, electrode r=1.2."""
-    return _fuse(_cyl(6.5, 295.0, 296.0), _cyl(4.0, 296.0, 297.0), _cyl(1.2, 296.0, 297.0))
-
+    return _build_rad(+1)
 spA = build_spark_plug_A()
 spB = build_spark_plug_B()
 

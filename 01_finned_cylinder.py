@@ -84,8 +84,9 @@ print(f"Finned_Barrel: Volume={barrel_shape.Volume:.2f} mm³, BBox={barrel_shape
 # Local coordinates: z=0 inner end, z=liner_length outer end. Bore centre z = spark_bore_z_local.
 spark_bore_radius = spark_plug_thread_diameter / 2.0 + spark_plug_bore_clearance  # 7.25
 bore_axis_radius  = liner_outer_radius - spark_bore_radius  # 33 - 7.25 = 25.75
-bore_cutter      = Part.makeCylinder(spark_bore_radius, 2.0 * liner_outer_radius + 20.0,
-                                       App.Vector(bore_axis_radius, 0.0, spark_bore_z_local),
+bore_cutter_len = 2.0 * (liner_outer_radius + spark_bore_radius) + 4.0
+bore_cutter      = Part.makeCylinder(spark_bore_radius, bore_cutter_len,
+                                       App.Vector(bore_axis_radius - bore_cutter_len / 2.0, 0.0, spark_bore_z_local),
                                        App.Vector(1.0, 0.0, 0.0))
 
 liner_shape = liner_shape.cut(bore_cutter)
@@ -94,28 +95,10 @@ barrel_shape = barrel_shape.cut(bore_cutter)
 assert liner_shape.isValid() and not liner_shape.isNull(), "Liner bore cut invalid"
 assert barrel_shape.isValid() and not barrel_shape.isNull(), "Barrel bore cut invalid"
 
-# ── Spark Plug radial assemblies (fused cylinders along radial axis) ─────
-def build_spark_plug_radial(axis_dir):
-    out = _fuse(
-        _cyl(spark_plug_body_radius, 10.0, App.Vector(axis_dir[0], 0.0, spark_bore_z_local),
-              App.Vector(0, 0, 1), 360.0),
-        _cyl(spark_plug_insulator_radius, 10.0, App.Vector(axis_dir[0], 0.0, spark_bore_z_local),
-              App.Vector(0, 0, 1), 360.0),
-        _cyl(spark_plug_electrode_radius, 5.0, App.Vector(axis_dir[0], 0.0, spark_bore_z_local),
-              App.Vector(0, 0, 1), 360.0),
-    )
-    return out
+liner_obj.Shape = liner_shape
+barrel_obj.Shape = barrel_shape
 
-sparkPlug_A_shape = build_spark_plug_radial(-App.Vector(1, 0, 0))   # Cylinder_A: radial along −X
-sparkPlug_B_shape = build_spark_plug_radial(App.Vector(1, 0, 0))     # Cylinder_B: radial along +X
-
-sparkPlug_A = doc.addObject("Part::Feature", "SparkPlug_A")
-sparkPlug_A.Shape = sparkPlug_A_shape
-print(f"SparkPlug_A: Vol={sparkPlug_A_Shape.Volume:.3f} mm³ BBox Z[{sparkPlug_A.Shape.BoundBox.ZMin:.1f},{sparkPlug_A.Shape.BoundBox.ZMax:.1f}]")
-
-sparkPlug_B = doc.addObject("Part::Feature", "SparkPlug_B")
-sparkPlug_B.Shape = sparkPlug_B_shape
-print(f"SparkPlug_B: Vol={sparkPlug_B.Shape.Volume:.3f} mm³ BBox Z[{sparkPlug_B.Shape.BoundBox.ZMin:.1f},{sparkPlug_B.Shape.BoundBox.ZMax:.1f}]")
+# SparkPlug_A/B bodies are built in 04_full_assembly.py / 08_spark_plug.py (radial, seated in this bore).
 
 # ── Recompute document ──────────────────────────────────────────────
 doc.recompute()
