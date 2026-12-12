@@ -228,9 +228,9 @@ def _add_dimension_lines(svg, view_bboxes, cfg, dim_labels=None):
             extras.append(f'<line x1="{dim_x:.2f}" y1="{vy0:.2f}" x2="{sx0:.2f}" y2="{vy0:.2f}" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>')
             extras.append(f'<line x1="{dim_x:.2f}" y1="{vy1:.2f}" x2="{sx0:.2f}" y2="{vy1:.2f}" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>')
             extras.append(f'<line x1="{dim_x:.2f}" y1="{vy0:.2f}" x2="{dim_x:.2f}" y2="{vy1:.2f}" stroke="#111" stroke-width="{DIM_STROKE_W}" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>')
-            # EndView label clipping guard: offset further left + smaller font when needed
-            _off = 14.0 if vname == "EndView" and cfg.get("id") == "Sheet-04" else 6.0
-            _fs = 10 if vname == "EndView" and cfg.get("id") == "Sheet-04" else 12
+            # EndView label clipping guard: offset further left + smaller font on ALL sheets
+            _off = 14.0 if vname == "EndView" else 6.0
+            _fs = 10 if vname == "EndView" else 12
             extras.append(f'<text x="{dim_x - _off:.2f}" y="{cy:.2f}" text-anchor="end" dominant-baseline="middle" font-size="{_fs}" font-family="monospace" transform="rotate(-90 {dim_x - _off:.2f} {cy:.2f})">{escape_xml(v_label)}</text>')
             added.add(key_v)
         # Scale label: sit cleanly below the horizontal dim line, offset upward a little
@@ -407,8 +407,21 @@ def _sanitize_sched_text(t):
     t = t.replace('\\theta', '')
     t = t.replace('$', '').replace('~', '')
     import re as _re3
+    # strip leading zero artefacts: 0144.0->144.0, 055.70->55.70, 056.0->56.0, 0116.0->116.0, 014.50->14.50
     t = _re3.sub(r'(?<![0-9.])0(\d{2,3}\.\d+)', r'\1', t)
     t = _re3.sub(r'(?<![0-9.])0(\d{1,2}\.\d+)', r'\1', t)
+    # normalise trailing zero: 55.70 -> 55.7 (keep .0 as-is)
+    def _fix_num(m):
+        num = m.group(0)
+        if '.' in num:
+            ip, dp = num.split('.')
+            ip = ip.lstrip('0') or '0'
+            dp2 = dp.rstrip('0')
+            if not dp2:
+                dp2 = '0'
+            return f"{ip}.{dp2}"
+        return num.lstrip('0') or '0'
+    t = _re3.sub(r'\d+\.\d+', _fix_num, t)
     return t
 
 
