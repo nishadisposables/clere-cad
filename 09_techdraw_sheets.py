@@ -218,7 +218,15 @@ def _add_dimension_lines(svg, view_bboxes, cfg, dim_labels=None):
                 _g_end = svg.find('</g>', _g_start) if _g_start >= 0 else -1
                 if _g_start >= 0 and _g_end > _g_start:
                     _seg = svg[_g_start:_g_end]
-                    _ys = [float(_y) for _p in _re.findall(r'<polyline[^>]*points="([^"]+)"', _seg) for _x, _y in (_pt.split(',') for _pt in _p.split()) if ',' in _pt]
+                    _pts_all = [(float(_x), float(_y)) for _p in _re.findall(r'<polyline[^>]*points="([^"]+)"', _seg) for _x, _y in (_pt.split(',') for _pt in _p.split()) if ',' in _pt]
+                    if vname == "SideView":
+                        _pts_f = [p for p in _pts_all if p[0] <= sx0 + 25.0]
+                        if _pts_f:
+                            _ys = [p[1] for p in _pts_f]
+                        else:
+                            _ys = [p[1] for p in _pts_all]
+                    else:
+                        _ys = [p[1] for p in _pts_all]
                     if _ys:
                         vy0 = min(_ys); vy1 = max(_ys)
             except Exception:
@@ -438,7 +446,7 @@ def _build_spec_block_svg(cfg, zone):
     lines = ['<g id="spec-block" clip-path="url(#viewport_specblock)">']
     lines.append(f'  <rect x="{x+pad:.1f}" y="{y+pad:.1f}" width="{w-2*pad:.1f}" height="{box_h:.1f}" fill="white" fill-opacity="0.9" stroke="#999" stroke-width="0.5"/>')
     ty = y + pad + 24
-    lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_HDR}" font-weight="bold" font-family="sans-serif">{escape_xml("PARAMETRIC DIMENSION SCHEDULE")}</text>')
+    lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_HDR}" font-weight="bold" font-family="sans-serif">{escape_xml(_sanitize_sched_text("PARAMETRIC DIMENSION SCHEDULE"))}</text>')
     ty += ROW_H + 2.0
     lines.append(f'  <line x1="{x+pad:.1f}" y1="{ty:.1f}" x2="{x+w-pad:.1f}" y2="{ty:.1f}" stroke="#999" stroke-width="0.5"/>')
     ty += ROW_H
@@ -485,8 +493,8 @@ def _build_title_block_svg(cfg, zone):
     for label, val in rows:
         if ty > y + h - pad - 2:
             break
-        lines.append(f'  <text x="{x+pad+1:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="sans-serif">{escape_xml(label)}:</text>')
-        lines.append(f'  <text x="{x+pad+col1_w:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="monospace">{escape_xml(val)}</text>')
+        lines.append(f'  <text x="{x+pad+1:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="sans-serif">{escape_xml(_sanitize_sched_text(label))}:</text>')
+        lines.append(f'  <text x="{x+pad+col1_w:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="monospace">{escape_xml(_sanitize_sched_text(val))}</text>')
         ty += row_h
         lines.append(f'  <line x1="{x+pad:.1f}" y1="{ty:.1f}" x2="{x+w-pad:.1f}" y2="{ty:.1f}" stroke="#ccc" stroke-width="0.2"/>')
     lines.append('</g>')
