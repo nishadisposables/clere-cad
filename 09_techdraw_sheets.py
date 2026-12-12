@@ -152,8 +152,8 @@ def _build_view_polylines_unified(shape, vcfg):
             polylines.append(poly_str)
     sx0 = start_x; sy0 = start_y; sx1 = start_x + scale * u_w; sy1 = start_y + scale * v_h
     inner = "\n".join(polylines)
-    g_svg = f'<g id="{vcfg["name"]}">\n{inner}\n  </g>' if inner else ""
-    return g_svg, sx0, sy0, sx1, sy1
+    # Return polylines only - caller wraps in clip-path group
+    return inner, sx0, sy0, sx1, sy1
 # ==============================================================================
 # Dimension callouts (horizontal/vertical) for SideView & EndView only
 # ==============================================================================
@@ -180,15 +180,16 @@ def _add_dimension_lines(svg, view_bboxes, cfg, dim_labels=None):
             continue
         w_mm = (sx1 - sx0) / cfg["scale"]
         h_mm = (sy1 - sy0) / cfg["scale"]
-        if dim_labels and vname in dim_labels:
-            h_label = str(dim_labels[vname].get("horizontal", f"{w_mm:.1f} mm"))
-            v_label = str(dim_labels[vname].get("vertical", f"{h_mm:.1f} mm"))
+        labels = dim_labels.get(vname) if dim_labels else None
+        if labels is not None:
+            h_label = str(labels["horizontal"]) if "horizontal" in labels else None
+            v_label = str(labels["vertical"]) if "vertical" in labels else None
         else:
             h_label = f"{w_mm:.1f} mm"
             v_label = f"{h_mm:.1f} mm"
         # Horizontal dimension: below view – only add if not already added for this view
         key_h = (vname, "H")
-        if key_h not in added:
+        if key_h not in added and h_label is not None:
             dim_y = sy1 + 24.0
             cx = (sx0 + sx1) / 2.0
             extras.append(f'<line x1="{sx0:.2f}" y1="{dim_y:.2f}" x2="{sx1:.2f}" y2="{dim_y:.2f}" stroke="#111" stroke-width="{DIM_STROKE_W}" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>')
@@ -196,29 +197,30 @@ def _add_dimension_lines(svg, view_bboxes, cfg, dim_labels=None):
             added.add(key_h)
         # Vertical dimension: left of view – only add if not already added for this view
         key_v = (vname, "V")
-        if key_v not in added:
+        if key_v not in added and v_label is not None:
             dim_x = sx0 - 24.0
             cy = (sy0 + sy1) / 2.0
             extras.append(f'<line x1="{dim_x:.2f}" y1="{sy0:.2f}" x2="{dim_x:.2f}" y2="{sy1:.2f}" stroke="#111" stroke-width="{DIM_STROKE_W}" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>')
             extras.append(f'<text x="{dim_x - 6:.2f}" y="{cy:.2f}" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 {dim_x - 6:.2f} {cy:.2f})">{escape_xml(v_label)}</text>')
             added.add(key_v)
         # Scale label: sit cleanly below the horizontal dim line, offset upward a little
-        if vname in (\"SideView\", \"EndView\"):
+        if key_h in added:
             cx = (sx0 + sx1) / 2.0
             # Place scale label above the horizontal dim line to avoid clipping
             dim_y = sy1 + 24.0
-            extras.append(f'<text x="{cx:.2f}" y="{dim_y - 10:.2f}" text-anchor="middle" font-size="10" font-family="monospace">Scale {escape_xml(cfg["scale_text"])}</text>')
+            extras.append(f'<text x="{cx:.2f}" y="{dim_y + 14:.2f}" text-anchor="middle" font-size="10" font-family="monospace">Scale {escape_xml(cfg["scale_text"])}</text>')
     # Add dimension markers to defs if not present
     if extras and "<marker id=\"dimArrow\"" not in svg:
         marker_def = (
-            '<defs><marker id="dimArrow" markerWidth="6" markerHeight="4" '
+            '  <marker id="dimArrow" markerWidth="6" markerHeight="4" '
             'refX="5" refY="2" orient="auto">'
-            '<path d="M0,0 L5,2 L0,4 Z" fill="#111"/></marker></defs>'
+            '<path d="M0,0 L5,2 L0,4 Z" fill="#111"/></marker>\n'
         )
         svg = svg.replace("<defs>", "<defs>\n" + marker_def)
     # Inject before </svg>
     if "</svg>" in svg:
-        svg = svg.replace("</svg>", "\n".join(extras) + "\n</svg>")
+        dim_block = '<g id="dimensions">\n' + '\n'.join(extras) + '\n</g>\n'
+        svg = svg.replace('</svg>', dim_block + '</svg>')
     return svg
 
 
@@ -377,7 +379,7 @@ def _build_spec_block_svg(cfg, zone):
     n_rows = len(cfg["specs"]) + 1
     box_h = HEADER_H + n_rows * ROW_H + pad * 2
     box_h = min(box_h, h - 2 * pad)
-    lines = ['<g id="spec-block">']
+    lines = ['<g id="spec-block" clip-path="url(#viewport_specblock)">']
     lines.append(f'  <rect x="{x+pad:.1f}" y="{y+pad:.1f}" width="{w-2*pad:.1f}" height="{box_h:.1f}" fill="white" fill-opacity="0.9" stroke="#999" stroke-width="0.5"/>')
     ty = y + pad + 24
     lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_HDR}" font-weight="bold" font-family="sans-serif">{escape_xml("PARAMETRIC DIMENSION SCHEDULE")}</text>')
@@ -405,12 +407,12 @@ def _build_title_block_svg(cfg, zone):
     x = zone[0] + pad
     y = zone[1] + pad
     col1_w = w * 0.38
-    row_h = ROW_H
-    lines = ['<g id="title-block">']
+    row_h = 30.0
+    lines = ['<g id="title-block" clip-path="url(#viewport_titleblock)">']
     lines.append(f'  <rect x="{x+pad:.1f}" y="{y+pad:.1f}" width="{w-2*pad:.1f}" height="{h-2*pad:.1f}" fill="white" fill-opacity="0.95" stroke="#000" stroke-width="0.5"/>')
     ty = y + pad + 30   # extra space to avoid title truncation
     lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_HDR-2}" font-weight="bold" font-family="sans-serif">{escape_xml("CLERE 3 kW Coupled Linear Engine")}</text>')
-    ty += 7.0
+    ty += 26.0
     lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="sans-serif">{escape_xml(cfg["title"])}</text>')
     ty += 8.0
     lines.append(f'  <line x1="{x+pad:.1f}" y1="{ty:.1f}" x2="{x+w-pad:.1f}" y2="{ty:.1f}" stroke="#000" stroke-width="0.4"/>')
@@ -456,6 +458,9 @@ def _build_a3_svg(view_groups_svgs, cfg):
     for vname, zone in VIEW_ZONE_MAP.items():
         cx, cy, cw, ch = zone[0], zone[1], zone[2]-zone[0], zone[3]-zone[1]
         clip_defs.append(f'  <clipPath id="viewport_{vname}"><rect x="{cx:.2f}" y="{cy:.2f}" width="{cw:.2f}" height="{ch:.2f}" /></clipPath>')
+    for cid, zone in (("specblock", ZONE_SPEC), ("titleblock", ZONE_TITLE)):
+        cx, cy, cw, ch = zone[0], zone[1], zone[2]-zone[0], zone[3]-zone[1]
+        clip_defs.append(f'  <clipPath id="viewport_{cid}"><rect x="{cx:.2f}" y="{cy:.2f}" width="{cw:.2f}" height="{ch:.2f}" /></clipPath>')
     clip_defs.append('</defs>')
     # View groups with clip-path
     view_groups = []
