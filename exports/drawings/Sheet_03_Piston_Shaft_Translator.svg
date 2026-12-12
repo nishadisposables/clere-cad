@@ -3,13 +3,15 @@
 <rect x="24.00" y="24.00" width="1528.00" height="1059.00" fill="none" stroke="#000" stroke-width="2.0"/>
 <rect x="40.00" y="40.00" width="1480.00" height="1011.00" fill="none" stroke="#888" stroke-width="0.3"/>
 <defs>
-<defs><marker id="dimArrow" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L5,2 L0,4 Z" fill="#111"/></marker></defs>
+  <marker id="dimArrow" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L5,2 L0,4 Z" fill="#111"/></marker>
+
   <clipPath id="viewport_SideView"><rect x="48.00" y="48.00" width="942.00" height="697.00" /></clipPath>
   <clipPath id="viewport_EndView"><rect x="1005.00" y="48.00" width="545.00" height="342.00" /></clipPath>
   <clipPath id="viewport_IsoView"><rect x="1005.00" y="402.00" width="545.00" height="343.00" /></clipPath>
+  <clipPath id="viewport_specblock"><rect x="48.00" y="762.00" width="942.00" height="320.00" /></clipPath>
+  <clipPath id="viewport_titleblock"><rect x="1005.00" y="762.00" width="545.00" height="320.00" /></clipPath>
 </defs>
   <g id="SideView" clip-path="url(#viewport_SideView)">
-<g id="SideView">
 <polyline points=" 174.00,336.95 174.00,338.03 174.00,341.21 174.00,346.34 174.00,353.16 174.00,361.32 174.00,370.42 174.00,380.00 174.00,389.58 174.00,398.68 174.00,406.84 174.00,413.66 174.00,418.79 174.00,421.97 174.00,423.05 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 100.00,423.05 174.00,423.05 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 100.00,336.95 100.00,338.03 100.00,341.21 100.00,346.34 100.00,353.16 100.00,361.32 100.00,370.42 100.00,380.00 100.00,389.58 100.00,398.68 100.00,406.84 100.00,413.66 100.00,418.79 100.00,421.97 100.00,423.05 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -133,14 +135,10 @@
 <polyline points=" 506.40,358.42 506.40,401.58 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 529.33,358.42 529.33,401.58 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  </g>
   <g id="EndView" clip-path="url(#viewport_EndView)">
-<g id="EndView">
 <polyline points=" 1380.00,215.00 1376.76,239.59 1367.27,262.50 1352.18,282.18 1332.50,297.27 1309.59,306.76 1285.00,310.00 1260.41,306.76 1237.50,297.27 1217.82,282.18 1202.73,262.50 1193.24,239.59 1190.00,215.00 1193.24,190.41 1202.73,167.50 1217.82,147.82 1237.50,132.73 1260.41,123.24 1285.00,120.00 1309.59,123.24 1332.50,132.73 1352.18,147.82 1367.27,167.50 1376.76,190.41 1380.00,215.00 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  </g>
   <g id="IsoView" clip-path="url(#viewport_IsoView)">
-<g id="IsoView">
 <polyline points=" 1399.29,500.29 1398.64,504.78 1396.96,507.90 1396.12,508.74 1395.16,509.41 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 1395.16,509.41 1392.32,510.31 1388.91,510.00 1384.98,508.30 1382.16,506.29 1379.45,503.70 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 1372.31,491.34 1371.15,485.52 1371.43,480.66 1372.85,477.15 1375.22,474.88 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -392,57 +390,55 @@
 <polyline points=" 1261.77,541.31 1275.90,549.48 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 1261.77,542.77 1275.90,550.93 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  </g>
-<g id="spec-block">
+<g id="spec-block" clip-path="url(#viewport_specblock)">
   <rect x="56.0" y="770.0" width="934.0" height="250.0" fill="white" fill-opacity="0.9" stroke="#999" stroke-width="0.5"/>
   <text x="58.0" y="794.0" font-size="18" font-weight="bold" font-family="sans-serif">PARAMETRIC DIMENSION SCHEDULE</text>
   <line x1="56.0" y1="830.0" x2="990.0" y2="830.0" stroke="#999" stroke-width="0.5"/>
   <text x="57.0" y="864.0" font-size="14" font-family="monospace">Piston Ø / Length / Clearance:</text>
   <text x="406.0" y="864.0" font-size="14" font-family="monospace">Ø55.70 / 48.0 / 0.15 mm</text>
   <text x="57.0" y="898.0" font-size="14" font-family="monospace">Coupling Shaft Ø × Length:</text>
-  <text x="406.0" y="898.0" font-size="14" font-family="monospace">Ø20.0 × 410.0 mm</text>
+  <text x="406.0" y="898.0" font-size="14" font-family="monospace">Ø20.0 x 410.0 mm</text>
   <text x="57.0" y="932.0" font-size="14" font-family="monospace">Translator Core W × L:</text>
-  <text x="406.0" y="932.0" font-size="14" font-family="monospace">28.0² × 64.0 mm</text>
+  <text x="406.0" y="932.0" font-size="14" font-family="monospace">28.0 x 64.0 mm</text>
   <text x="57.0" y="966.0" font-size="14" font-family="monospace">Ceramic Barrier Ø × L:</text>
-  <text x="406.0" y="966.0" font-size="14" font-family="monospace">Ø28.0 × 18.0 mm</text>
+  <text x="406.0" y="966.0" font-size="14" font-family="monospace">Ø28.0 x 18.0 mm</text>
   <text x="57.0" y="1000.0" font-size="14" font-family="monospace">Magnet Stack:</text>
   <text x="406.0" y="1000.0" font-size="14" font-family="monospace">3 layers × 2.5 mm (4 poles)</text>
 </g>
-<g id="title-block">
+<g id="title-block" clip-path="url(#viewport_titleblock)">
   <rect x="1013.0" y="770.0" width="537.0" height="312.0" fill="white" fill-opacity="0.95" stroke="#000" stroke-width="0.5"/>
-  <text x="1015.0" y="794.0" font-size="18" font-weight="bold" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine</text>
-  <text x="1015.0" y="799.5" font-size="14" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine — Piston, Shaft &amp; Translator</text>
-  <line x1="1013.0" y1="805.5" x2="1550.0" y2="805.5" stroke="#000" stroke-width="0.4"/>
-  <text x="1014.0" y="839.5" font-size="14" font-family="sans-serif">Drawing No.:</text>
-  <text x="1220.1" y="839.5" font-size="14" font-family="monospace">CLERE-DWG-03</text>
-  <line x1="1013.0" y1="873.5" x2="1550.0" y2="873.5" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="873.5" font-size="14" font-family="sans-serif">Drawn By:</text>
-  <text x="1220.1" y="873.5" font-size="14" font-family="monospace">Chandan Kumar</text>
-  <line x1="1013.0" y1="907.5" x2="1550.0" y2="907.5" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="907.5" font-size="14" font-family="sans-serif">Org.:</text>
-  <text x="1220.1" y="907.5" font-size="14" font-family="monospace">CLERE R&amp;D</text>
-  <line x1="1013.0" y1="941.5" x2="1550.0" y2="941.5" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="941.5" font-size="14" font-family="sans-serif">Scale:</text>
-  <text x="1220.1" y="941.5" font-size="14" font-family="monospace">1:2.86</text>
-  <line x1="1013.0" y1="975.5" x2="1550.0" y2="975.5" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="975.5" font-size="14" font-family="sans-serif">Sheet:</text>
-  <text x="1220.1" y="975.5" font-size="14" font-family="monospace">3 / 4</text>
-  <line x1="1013.0" y1="1009.5" x2="1550.0" y2="1009.5" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="1009.5" font-size="14" font-family="sans-serif">Units:</text>
-  <text x="1220.1" y="1009.5" font-size="14" font-family="monospace">mm (ISO)</text>
-  <line x1="1013.0" y1="1043.5" x2="1550.0" y2="1043.5" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="1043.5" font-size="14" font-family="sans-serif">Date:</text>
-  <text x="1220.1" y="1043.5" font-size="14" font-family="monospace">2026-12-12</text>
-  <line x1="1013.0" y1="1077.5" x2="1550.0" y2="1077.5" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1015.0" y="800.0" font-size="16" font-weight="bold" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine</text>
+  <text x="1015.0" y="826.0" font-size="14" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine — Piston, Shaft &amp; Translator</text>
+  <line x1="1013.0" y1="834.0" x2="1550.0" y2="834.0" stroke="#000" stroke-width="0.4"/>
+  <text x="1014.0" y="864.0" font-size="14" font-family="sans-serif">Drawing No.:</text>
+  <text x="1220.1" y="864.0" font-size="14" font-family="monospace">CLERE-DWG-03</text>
+  <line x1="1013.0" y1="894.0" x2="1550.0" y2="894.0" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1014.0" y="894.0" font-size="14" font-family="sans-serif">Drawn By:</text>
+  <text x="1220.1" y="894.0" font-size="14" font-family="monospace">Chandan Kumar</text>
+  <line x1="1013.0" y1="924.0" x2="1550.0" y2="924.0" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1014.0" y="924.0" font-size="14" font-family="sans-serif">Org.:</text>
+  <text x="1220.1" y="924.0" font-size="14" font-family="monospace">CLERE R&amp;D</text>
+  <line x1="1013.0" y1="954.0" x2="1550.0" y2="954.0" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1014.0" y="954.0" font-size="14" font-family="sans-serif">Scale:</text>
+  <text x="1220.1" y="954.0" font-size="14" font-family="monospace">1:2.86</text>
+  <line x1="1013.0" y1="984.0" x2="1550.0" y2="984.0" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1014.0" y="984.0" font-size="14" font-family="sans-serif">Sheet:</text>
+  <text x="1220.1" y="984.0" font-size="14" font-family="monospace">3 / 4</text>
+  <line x1="1013.0" y1="1014.0" x2="1550.0" y2="1014.0" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1014.0" y="1014.0" font-size="14" font-family="sans-serif">Units:</text>
+  <text x="1220.1" y="1014.0" font-size="14" font-family="monospace">mm (ISO)</text>
+  <line x1="1013.0" y1="1044.0" x2="1550.0" y2="1044.0" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1014.0" y="1044.0" font-size="14" font-family="sans-serif">Date:</text>
+  <text x="1220.1" y="1044.0" font-size="14" font-family="monospace">2026-12-12</text>
+  <line x1="1013.0" y1="1074.0" x2="1550.0" y2="1074.0" stroke="#ccc" stroke-width="0.2"/>
 </g>
+<g id="dimensions">
 <line x1="100.00" y1="447.05" x2="860.00" y2="447.05" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
 <text x="480.00" y="441.05" text-anchor="middle" font-size="12" font-family="monospace">493.0 mm</text>
 <line x1="76.00" y1="336.95" x2="76.00" y2="423.05" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="70.00" y="380.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 70.00 380.00)">DIA 55.9 mm</text>
-<text x="480.00" y="465.05" text-anchor="middle" font-size="10" font-family="monospace">Scale 1:2.86</text>
-<line x1="1190.00" y1="334.00" x2="1380.00" y2="334.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="1285.00" y="328.00" text-anchor="middle" font-size="12" font-family="monospace">PISTON DIA 55.9 mm</text>
+<text x="70.00" y="380.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 70.00 380.00)">DIA 55.7 mm</text>
+<text x="480.00" y="461.05" text-anchor="middle" font-size="10" font-family="monospace">Scale 1:2.86</text>
 <line x1="1166.00" y1="120.00" x2="1166.00" y2="310.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="1160.00" y="215.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 1160.00 215.00)">PISTON DIA 55.9 mm</text>
-<text x="1285.00" y="352.00" text-anchor="middle" font-size="10" font-family="monospace">Scale 1:2.86</text>
+<text x="1160.00" y="215.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 1160.00 215.00)">PISTON DIA 55.7 mm</text>
+</g>
 </svg>

@@ -3,13 +3,15 @@
 <rect x="24.00" y="24.00" width="1528.00" height="1059.00" fill="none" stroke="#000" stroke-width="2.0"/>
 <rect x="40.00" y="40.00" width="1480.00" height="1011.00" fill="none" stroke="#888" stroke-width="0.3"/>
 <defs>
-<defs><marker id="dimArrow" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L5,2 L0,4 Z" fill="#111"/></marker></defs>
+  <marker id="dimArrow" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L5,2 L0,4 Z" fill="#111"/></marker>
+
   <clipPath id="viewport_SideView"><rect x="48.00" y="48.00" width="942.00" height="697.00" /></clipPath>
   <clipPath id="viewport_EndView"><rect x="1005.00" y="48.00" width="545.00" height="342.00" /></clipPath>
   <clipPath id="viewport_IsoView"><rect x="1005.00" y="402.00" width="545.00" height="343.00" /></clipPath>
+  <clipPath id="viewport_specblock"><rect x="48.00" y="762.00" width="942.00" height="320.00" /></clipPath>
+  <clipPath id="viewport_titleblock"><rect x="1005.00" y="762.00" width="545.00" height="320.00" /></clipPath>
 </defs>
   <g id="SideView" clip-path="url(#viewport_SideView)">
-<g id="SideView">
 <polyline points=" 817.33,527.93 838.62,527.93 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 838.62,232.07 838.62,235.78 838.62,246.72 838.62,264.34 838.62,287.77 838.62,315.82 838.62,347.08 838.62,380.00 838.62,412.92 838.62,444.18 838.62,472.23 838.62,495.66 838.62,513.28 838.62,524.22 838.62,527.93 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 763.32,525.91 764.99,525.67 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -97,9 +99,7 @@
 <polyline points=" 807.62,526.11 807.68,526.11 807.85,526.14 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 809.10,526.34 812.79,527.00 815.53,527.55 817.33,527.93 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  </g>
   <g id="EndView" clip-path="url(#viewport_EndView)">
-<g id="EndView">
 <polyline points=" 1339.28,215.00 1337.71,227.99 1333.07,240.23 1325.63,251.00 1315.84,259.67 1304.25,265.76 1291.54,268.89 1278.46,268.89 1265.75,265.76 1254.16,259.67 1244.37,251.00 1236.93,240.23 1232.29,227.99 1230.72,215.00 1232.29,202.01 1236.93,189.77 1244.37,179.00 1254.16,170.33 1265.75,164.24 1278.46,161.11 1291.54,161.11 1304.25,164.24 1315.84,170.33 1325.63,179.00 1333.07,189.77 1337.71,202.01 1339.28,215.00 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 1339.28,215.72 1339.14,218.91 1338.94,221.08 1338.62,223.48 1338.41,224.70 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 1338.35,225.01 1338.26,225.48 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -111,9 +111,7 @@
 <polyline points=" 1338.35,225.01 1338.26,225.48 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 1338.12,226.16 1338.12,226.19 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  </g>
   <g id="IsoView" clip-path="url(#viewport_IsoView)">
-<g id="IsoView">
 <polyline points=" 1244.09,600.12 1242.93,609.00 1239.85,615.44 1237.75,617.77 1235.29,619.57 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 1235.29,619.57 1229.76,621.41 1223.20,621.10 1215.65,618.35 1207.43,612.80 1199.25,604.43 1192.07,593.76 1186.88,581.93 1184.28,570.40 1184.32,560.45 1186.57,552.84 1190.41,547.69 1191.56,546.76 1192.79,545.96 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 1192.79,545.96 1198.32,544.12 1204.88,544.43 1212.43,547.19 1220.65,552.73 1228.83,561.10 1236.01,571.77 1241.20,583.60 1243.80,595.14 1244.02,597.66 1244.09,600.12 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -218,8 +216,7 @@
 <polyline points=" 1261.62,590.00 1261.18,592.66 1260.51,594.30 1259.29,596.33 1258.12,597.80 1254.28,601.01 1251.70,601.97 1250.79,601.96 1249.98,601.68 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points=" 1249.98,601.68 1249.15,600.86 1248.70,599.86 1248.42,597.62 " stroke="#111111" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  </g>
-<g id="spec-block">
+<g id="spec-block" clip-path="url(#viewport_specblock)">
   <rect x="56.0" y="770.0" width="934.0" height="216.0" fill="white" fill-opacity="0.9" stroke="#999" stroke-width="0.5"/>
   <text x="58.0" y="794.0" font-size="18" font-weight="bold" font-family="sans-serif">PARAMETRIC DIMENSION SCHEDULE</text>
   <line x1="56.0" y1="830.0" x2="990.0" y2="830.0" stroke="#999" stroke-width="0.5"/>
@@ -232,41 +229,40 @@
   <text x="57.0" y="966.0" font-size="14" font-family="monospace">Spark Plug Bore Ø / Offset:</text>
   <text x="406.0" y="966.0" font-size="14" font-family="monospace">Ø14.50 / 12.0 mm</text>
 </g>
-<g id="title-block">
+<g id="title-block" clip-path="url(#viewport_titleblock)">
   <rect x="1013.0" y="770.0" width="537.0" height="312.0" fill="white" fill-opacity="0.95" stroke="#000" stroke-width="0.5"/>
-  <text x="1015.0" y="794.0" font-size="18" font-weight="bold" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine</text>
-  <text x="1015.0" y="799.5" font-size="14" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine — Finned Cylinder &amp; Liner</text>
-  <line x1="1013.0" y1="805.5" x2="1550.0" y2="805.5" stroke="#000" stroke-width="0.4"/>
-  <text x="1014.0" y="839.5" font-size="14" font-family="sans-serif">Drawing No.:</text>
-  <text x="1220.1" y="839.5" font-size="14" font-family="monospace">CLERE-DWG-02</text>
-  <line x1="1013.0" y1="873.5" x2="1550.0" y2="873.5" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="873.5" font-size="14" font-family="sans-serif">Drawn By:</text>
-  <text x="1220.1" y="873.5" font-size="14" font-family="monospace">Chandan Kumar</text>
-  <line x1="1013.0" y1="907.5" x2="1550.0" y2="907.5" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="907.5" font-size="14" font-family="sans-serif">Org.:</text>
-  <text x="1220.1" y="907.5" font-size="14" font-family="monospace">CLERE R&amp;D</text>
-  <line x1="1013.0" y1="941.5" x2="1550.0" y2="941.5" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="941.5" font-size="14" font-family="sans-serif">Scale:</text>
-  <text x="1220.1" y="941.5" font-size="14" font-family="monospace">1:2</text>
-  <line x1="1013.0" y1="975.5" x2="1550.0" y2="975.5" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="975.5" font-size="14" font-family="sans-serif">Sheet:</text>
-  <text x="1220.1" y="975.5" font-size="14" font-family="monospace">2 / 4</text>
-  <line x1="1013.0" y1="1009.5" x2="1550.0" y2="1009.5" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="1009.5" font-size="14" font-family="sans-serif">Units:</text>
-  <text x="1220.1" y="1009.5" font-size="14" font-family="monospace">mm (ISO)</text>
-  <line x1="1013.0" y1="1043.5" x2="1550.0" y2="1043.5" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="1043.5" font-size="14" font-family="sans-serif">Date:</text>
-  <text x="1220.1" y="1043.5" font-size="14" font-family="monospace">2026-12-12</text>
-  <line x1="1013.0" y1="1077.5" x2="1550.0" y2="1077.5" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1015.0" y="800.0" font-size="16" font-weight="bold" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine</text>
+  <text x="1015.0" y="826.0" font-size="14" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine — Finned Cylinder &amp; Liner</text>
+  <line x1="1013.0" y1="834.0" x2="1550.0" y2="834.0" stroke="#000" stroke-width="0.4"/>
+  <text x="1014.0" y="864.0" font-size="14" font-family="sans-serif">Drawing No.:</text>
+  <text x="1220.1" y="864.0" font-size="14" font-family="monospace">CLERE-DWG-02</text>
+  <line x1="1013.0" y1="894.0" x2="1550.0" y2="894.0" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1014.0" y="894.0" font-size="14" font-family="sans-serif">Drawn By:</text>
+  <text x="1220.1" y="894.0" font-size="14" font-family="monospace">Chandan Kumar</text>
+  <line x1="1013.0" y1="924.0" x2="1550.0" y2="924.0" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1014.0" y="924.0" font-size="14" font-family="sans-serif">Org.:</text>
+  <text x="1220.1" y="924.0" font-size="14" font-family="monospace">CLERE R&amp;D</text>
+  <line x1="1013.0" y1="954.0" x2="1550.0" y2="954.0" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1014.0" y="954.0" font-size="14" font-family="sans-serif">Scale:</text>
+  <text x="1220.1" y="954.0" font-size="14" font-family="monospace">1:2</text>
+  <line x1="1013.0" y1="984.0" x2="1550.0" y2="984.0" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1014.0" y="984.0" font-size="14" font-family="sans-serif">Sheet:</text>
+  <text x="1220.1" y="984.0" font-size="14" font-family="monospace">2 / 4</text>
+  <line x1="1013.0" y1="1014.0" x2="1550.0" y2="1014.0" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1014.0" y="1014.0" font-size="14" font-family="sans-serif">Units:</text>
+  <text x="1220.1" y="1014.0" font-size="14" font-family="monospace">mm (ISO)</text>
+  <line x1="1013.0" y1="1044.0" x2="1550.0" y2="1044.0" stroke="#ccc" stroke-width="0.2"/>
+  <text x="1014.0" y="1044.0" font-size="14" font-family="sans-serif">Date:</text>
+  <text x="1220.1" y="1044.0" font-size="14" font-family="monospace">2026-12-12</text>
+  <line x1="1013.0" y1="1074.0" x2="1550.0" y2="1074.0" stroke="#ccc" stroke-width="0.2"/>
 </g>
+<g id="dimensions">
 <line x1="121.38" y1="664.00" x2="838.62" y2="664.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
 <text x="480.00" y="658.00" text-anchor="middle" font-size="12" font-family="monospace">160.0 mm</text>
 <line x1="97.38" y1="120.00" x2="97.38" y2="640.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
 <text x="91.38" y="380.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 91.38 380.00)">DIA 116.0 mm</text>
-<text x="480.00" y="682.00" text-anchor="middle" font-size="10" font-family="monospace">Scale 1:2</text>
-<line x1="1189.59" y1="334.00" x2="1380.41" y2="334.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="1285.00" y="328.00" text-anchor="middle" font-size="12" font-family="monospace">BORE DIA 56.0 / FIN DIA 116.0 mm</text>
+<text x="480.00" y="678.00" text-anchor="middle" font-size="10" font-family="monospace">Scale 1:2</text>
 <line x1="1165.59" y1="120.00" x2="1165.59" y2="310.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
 <text x="1159.59" y="215.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 1159.59 215.00)">BORE DIA 56.0 / FIN DIA 116.0 mm</text>
-<text x="1285.00" y="352.00" text-anchor="middle" font-size="10" font-family="monospace">Scale 1:2</text>
+</g>
 </svg>
