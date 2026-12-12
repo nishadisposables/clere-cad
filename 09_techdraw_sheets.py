@@ -211,22 +211,37 @@ def _add_dimension_lines(svg, view_bboxes, cfg, dim_labels=None):
         if key_v not in added and v_label is not None:
             dim_x = sx0 - 24.0
             # Snap vertical arrow to projected geometry y-bounds (end-plate edges)
-            vy0 = sy0; vy1 = sy1
+            vy0 = sy0; vy1 = sy1  # defaults refined below from actual polyline y-extents
             try:
                 import re as _re
                 _g_start = svg.find(f'<g id="{vname}"')
                 _g_end = svg.find('</g>', _g_start) if _g_start >= 0 else -1
                 if _g_start >= 0 and _g_end > _g_start:
                     _seg = svg[_g_start:_g_end]
-                    _pts_all = [(float(_x), float(_y)) for _p in _re.findall(r'<polyline[^>]*points="([^"]+)"', _seg) for _x, _y in (_pt.split(',') for _pt in _p.split()) if ',' in _pt]
+                    _polys = []
+                    for _p in _re.findall(r'<polyline[^>]*points="([^"]+)"', _seg):
+                        _pp = [(float(_x), float(_y)) for _pt in _p.split() if ',' in _pt for _x, _y in [_pt.split(',', 1)]]
+                        if _pp:
+                            _polys.append(_pp)
+                    _pts_all = [pt for _pp in _polys for pt in _pp]
+                    _ys_all = [p[1] for p in _pts_all]
                     if vname == "SideView":
-                        _pts_f = [p for p in _pts_all if p[0] <= sx0 + 25.0]
-                        if _pts_f:
-                            _ys = [p[1] for p in _pts_f]
+                        _keep = []
+                        for _pp in _polys:
+                            _xs = [p[0] for p in _pp]
+                            _ysp = [p[1] for p in _pp]
+                            _span = max(_ysp) - min(_ysp)
+                            # end-plate flange verticals: in left x-window, NOT full-height stray marks
+                            if min(_xs) <= sx0 + 25.0 and _span < 0.85 * (sy1 - sy0):
+                                _keep.extend(_pp)
+                        if _keep:
+                            _ys = [p[1] for p in _keep]
+                        elif _ys_all:
+                            _ys = _ys_all
                         else:
-                            _ys = [p[1] for p in _pts_all]
+                            _ys = []
                     else:
-                        _ys = [p[1] for p in _pts_all]
+                        _ys = _ys_all
                     if _ys:
                         vy0 = min(_ys); vy1 = max(_ys)
             except Exception:
