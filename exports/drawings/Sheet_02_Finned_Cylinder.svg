@@ -256,17 +256,17 @@
   <text x="1220.1" y="1009.5" font-size="14" font-family="monospace">mm (ISO)</text>
   <line x1="1013.0" y1="1043.5" x2="1550.0" y2="1043.5" stroke="#ccc" stroke-width="0.2"/>
   <text x="1014.0" y="1043.5" font-size="14" font-family="sans-serif">Date:</text>
-  <text x="1220.1" y="1043.5" font-size="14" font-family="monospace">2026-12-10</text>
+  <text x="1220.1" y="1043.5" font-size="14" font-family="monospace">2026-12-12</text>
   <line x1="1013.0" y1="1077.5" x2="1550.0" y2="1077.5" stroke="#ccc" stroke-width="0.2"/>
 </g>
 <line x1="121.38" y1="664.00" x2="838.62" y2="664.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="480.00" y="658.00" text-anchor="middle" font-size="12" font-family="monospace">1434.5 mm</text>
+<text x="480.00" y="658.00" text-anchor="middle" font-size="12" font-family="monospace">160.0 mm</text>
 <line x1="97.38" y1="120.00" x2="97.38" y2="640.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="91.38" y="380.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 91.38 380.00)">1040.0 mm</text>
+<text x="91.38" y="380.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 91.38 380.00)">DIA 116.0 mm</text>
 <text x="480.00" y="682.00" text-anchor="middle" font-size="10" font-family="monospace">Scale 1:2</text>
 <line x1="1189.59" y1="334.00" x2="1380.41" y2="334.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="1285.00" y="328.00" text-anchor="middle" font-size="12" font-family="monospace">381.6 mm</text>
+<text x="1285.00" y="328.00" text-anchor="middle" font-size="12" font-family="monospace">BORE DIA 56.0 / FIN DIA 116.0 mm</text>
 <line x1="1165.59" y1="120.00" x2="1165.59" y2="310.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="1159.59" y="215.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 1159.59 215.00)">380.0 mm</text>
+<text x="1159.59" y="215.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 1159.59 215.00)">BORE DIA 56.0 / FIN DIA 116.0 mm</text>
 <text x="1285.00" y="352.00" text-anchor="middle" font-size="10" font-family="monospace">Scale 1:2</text>
 </svg>

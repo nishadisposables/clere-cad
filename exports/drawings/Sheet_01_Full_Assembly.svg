@@ -913,17 +913,17 @@
   <text x="1220.1" y="1009.5" font-size="14" font-family="monospace">mm (ISO)</text>
   <line x1="1013.0" y1="1043.5" x2="1550.0" y2="1043.5" stroke="#ccc" stroke-width="0.2"/>
   <text x="1014.0" y="1043.5" font-size="14" font-family="sans-serif">Date:</text>
-  <text x="1220.1" y="1043.5" font-size="14" font-family="monospace">2026-12-10</text>
+  <text x="1220.1" y="1043.5" font-size="14" font-family="monospace">2026-12-12</text>
   <line x1="1013.0" y1="1077.5" x2="1550.0" y2="1077.5" stroke="#ccc" stroke-width="0.2"/>
 </g>
 <line x1="213.61" y1="664.00" x2="746.39" y2="664.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="480.00" y="658.00" text-anchor="middle" font-size="12" font-family="monospace">2131.1 mm</text>
+<text x="480.00" y="658.00" text-anchor="middle" font-size="12" font-family="monospace">625.0 mm</text>
 <line x1="189.61" y1="120.00" x2="189.61" y2="640.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="183.61" y="380.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 183.61 380.00)">2080.0 mm</text>
+<text x="183.61" y="380.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 183.61 380.00)">DIA 166.0 mm</text>
 <text x="480.00" y="682.00" text-anchor="middle" font-size="10" font-family="monospace">Scale 1:4</text>
 <line x1="1100.00" y1="289.22" x2="1470.00" y2="289.22" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="1285.00" y="283.22" text-anchor="middle" font-size="12" font-family="monospace">1480.0 mm</text>
+<text x="1285.00" y="283.22" text-anchor="middle" font-size="12" font-family="monospace">PCD DIA 144.0 mm</text>
 <line x1="1076.00" y1="164.78" x2="1076.00" y2="265.22" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="1070.00" y="215.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 1070.00 215.00)">401.7 mm</text>
+<text x="1070.00" y="215.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 1070.00 215.00)">PCD DIA 144.0 mm</text>
 <text x="1285.00" y="307.22" text-anchor="middle" font-size="10" font-family="monospace">Scale 1:4</text>
 </svg>

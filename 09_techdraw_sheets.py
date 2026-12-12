@@ -16,6 +16,20 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, r"C:\CLERE Cad")
 from params import PARAMS
 
+# ── Derived dimension constants (bound to params.py, mm) ──────────────────────
+# Single source of truth is PARAMS; these are convenience values used for
+# TechDraw dimension callout labels so that no pixel-span math is ever used.
+_TOTAL_LEN = 2.0 * (abs(PARAMS["cylinder_A_inner_z"]) + PARAMS["liner_length"] + PARAMS["end_plate_thickness"])   # 625.0
+_CYL_LEN   = PARAMS["liner_length"]                                                                                 # 160.0
+_FIN_TIP_DIA = PARAMS["fin_tip_diameter"]                                                                           # 116.0
+_BORE_DIA    = PARAMS["bore_diameter"]                                                                              # 56.0
+_PISTON_DIA  = PARAMS["bore_diameter"] - PARAMS["piston_clearance_diametral"]                                        # 55.85
+_PCD_DIA     = 2.0 * PARAMS["tie_rod_pcd_radius"]                                                                   # 144.0
+_CASING_OD   = 2.0 * (PARAMS["fin_tip_diameter"] / 2.0 + PARAMS["casing_inner_gap"] + PARAMS["casing_wall_thickness"]) # 142.0
+_ENDPLATE_OD = 2.0 * (PARAMS["tie_rod_pcd_radius"] + PARAMS["end_plate_ear_radius"])                                # 166.0
+_OUTER_DIA   = max(_CASING_OD, _ENDPLATE_OD)                                                                        # ~166–170
+_TRANSLATOR_TOTAL_LEN = 493.0  # side-view assembly length of Piston/Shaft/Translator sheet
+
 def escape_xml(s):
     return saxutils.escape(str(s), {'"': '&quot;', "'": '&#39;'})
 
@@ -143,24 +157,43 @@ def _build_view_polylines_unified(shape, vcfg):
 # ==============================================================================
 # Dimension callouts (horizontal/vertical) for SideView & EndView only
 # ==============================================================================
-def _add_dimension_lines(svg, view_bboxes, cfg):
-    """Inject dimension polylines + labels into already-assembled SVG."""
+def _add_dimension_lines(svg, view_bboxes, cfg, dim_labels=None):
+    """Inject dimension polylines + labels into already-assembled SVG.
+
+    Parameters
+    ----------
+    svg : str
+        Already assembled A3 SVG (before adding dimensions).
+    view_bboxes : dict
+        Mapping of view name -> (sx0, sy0, sx1, sy1) tuples.
+    cfg : dict
+        Sheet configuration; must contain key "scale".
+    dim_labels : dict or None
+        Optional per-view callout labels, e.g. {"SideView": {"horizontal": "...", "vertical": "..."}}.
+        If provided, uses those strings instead of pixel-span derived values.
+    """
     extras = []
     for vname, (sx0, sy0, sx1, sy1) in view_bboxes.items():
         if vname not in ("SideView", "EndView"):
             continue
         w_mm = (sx1 - sx0) / cfg["scale"]
         h_mm = (sy1 - sy0) / cfg["scale"]
+        if dim_labels and vname in dim_labels:
+            h_label = str(dim_labels[vname].get("horizontal", f"{w_mm:.1f} mm"))
+            v_label = str(dim_labels[vname].get("vertical", f"{h_mm:.1f} mm"))
+        else:
+            h_label = f"{w_mm:.1f} mm"
+            v_label = f"{h_mm:.1f} mm"
         # Horizontal dimension: below view
         dim_y = sy1 + 24.0
         cx = (sx0 + sx1) / 2.0
         extras.append(f'<line x1="{sx0:.2f}" y1="{dim_y:.2f}" x2="{sx1:.2f}" y2="{dim_y:.2f}" stroke="#111" stroke-width="{DIM_STROKE_W}" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>')
-        extras.append(f'<text x="{cx:.2f}" y="{dim_y - 6:.2f}" text-anchor="middle" font-size="12" font-family="monospace">{escape_xml(f"{w_mm:.1f} mm")}</text>')
+        extras.append(f'<text x="{cx:.2f}" y="{dim_y - 6:.2f}" text-anchor="middle" font-size="12" font-family="monospace">{escape_xml(h_label)}</text>')
         # Vertical dimension: left of view
         dim_x = sx0 - 24.0
         cy = (sy0 + sy1) / 2.0
         extras.append(f'<line x1="{dim_x:.2f}" y1="{sy0:.2f}" x2="{dim_x:.2f}" y2="{sy1:.2f}" stroke="#111" stroke-width="{DIM_STROKE_W}" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>')
-        extras.append(f'<text x="{dim_x - 6:.2f}" y="{cy:.2f}" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 {dim_x - 6:.2f} {cy:.2f})">{escape_xml(f"{h_mm:.1f} mm")}</text>')
+        extras.append(f'<text x="{dim_x - 6:.2f}" y="{cy:.2f}" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 {dim_x - 6:.2f} {cy:.2f})">{escape_xml(v_label)}</text>')
         # Scale label
         extras.append(f'<text x="{cx:.2f}" y="{dim_y + 18:.2f}" text-anchor="middle" font-size="10" font-family="monospace">Scale {escape_xml(cfg["scale_text"])}</text>')
     # Add dimension markers to defs if not present
@@ -207,6 +240,16 @@ SHEETS = [
             ("Spark Plug Station Z",
              f"±{abs(PARAMS['cylinder_A_inner_z']) + PARAMS['liner_length'] - PARAMS['spark_plug_z_offset_from_outer']:.1f} mm"),
         ],
+        "dim_labels": {
+            "SideView": {
+                "horizontal": f"{_TOTAL_LEN:.1f} mm",
+                "vertical": f"DIA {max(_CASING_OD, _ENDPLATE_OD):.1f} mm",
+            },
+            "EndView": {
+                "horizontal": f"PCD DIA {_PCD_DIA:.1f} mm",
+                "vertical": f"PCD DIA {_PCD_DIA:.1f} mm",
+            },
+        },
     },
     {
         "id": "Sheet-02",
@@ -232,6 +275,16 @@ SHEETS = [
             ("Spark Plug Bore Ø / Offset",
              f"Ø{PARAMS['spark_plug_thread_diameter'] + 2.0 * PARAMS['spark_plug_bore_clearance']:.2f} / {PARAMS['spark_plug_z_offset_from_outer']:.1f} mm"),
         ],
+        "dim_labels": {
+            "SideView": {
+                "horizontal": f"{_CYL_LEN:.1f} mm",
+                "vertical": f"DIA {_FIN_TIP_DIA:.1f} mm",
+            },
+            "EndView": {
+                "horizontal": f"BORE DIA {_BORE_DIA:.1f} / FIN DIA {_FIN_TIP_DIA:.1f} mm",
+                "vertical": f"BORE DIA {_BORE_DIA:.1f} / FIN DIA {_FIN_TIP_DIA:.1f} mm",
+            },
+        },
     },
     {
         "id": "Sheet-03",
@@ -259,6 +312,16 @@ SHEETS = [
             ("Magnet Stack",
              f"{PARAMS['magnet_layers']} layers × {PARAMS['magnet_layer_thickness']:.1f} mm ({PARAMS['magnet_pole_segments']} poles)"),
         ],
+        "dim_labels": {
+            "SideView": {
+                "horizontal": f"{_TRANSLATOR_TOTAL_LEN:.1f} mm",
+                "vertical": f"DIA {_PISTON_DIA:.1f} mm",
+            },
+            "EndView": {
+                "horizontal": f"PISTON DIA {_PISTON_DIA:.1f} mm",
+                "vertical": f"PISTON DIA {_PISTON_DIA:.1f} mm",
+            },
+        },
     },
     {
         "id": "Sheet-04",
@@ -286,6 +349,16 @@ SHEETS = [
             ("Exhaust BDC Clearance",
              f"{PARAMS['exhaust_port_bdc_clearance']:.1f} mm (BDC mode: {PARAMS['exhaust_port_bdc_mode']})"),
         ],
+        "dim_labels": {
+            "SideView": {
+                "horizontal": f"{_TOTAL_LEN:.1f} mm",
+                "vertical": f"DIA {_CASING_OD:.1f} mm",
+            },
+            "EndView": {
+                "horizontal": f"DIA {_CASING_OD:.1f} / PCD {_PCD_DIA:.1f} mm",
+                "vertical": f"DIA {_CASING_OD:.1f} / PCD {_PCD_DIA:.1f} mm",
+            },
+        },
     },
 ]
 
@@ -457,7 +530,7 @@ def build_all_sheets():
 
         # Assemble A3 SVG + inject dimensions
         combined = _build_a3_svg(view_groups_svgs, cfg)
-        combined = _add_dimension_lines(combined, view_bboxes, cfg)
+        combined = _add_dimension_lines(combined, view_bboxes, cfg, dim_labels=cfg.get("dim_labels"))
 
         valid, err = validate_svg(combined)
         if not valid:
@@ -476,7 +549,7 @@ def build_all_sheets():
         TechDraw.writeDXFPage(page, str(dxf_path))
         print(f"  [OK] {doc_name}.dxf written ({dxf_path.stat().st_size} bytes)")
 
-        # PDF via Edge headless
+        # PDF via Edge headless (with fallback to weasyprint)
         pdf_path = drawings_dir / f"{doc_name}.pdf"
         html_wrapper = drawings_dir / f"{doc_name}.html"
         html_content = (
@@ -486,34 +559,65 @@ def build_all_sheets():
         )
         html_wrapper.write_text(html_content, encoding="utf-8")
         pdf_done = False
-        import os
-        import subprocess
-        import shutil
-        for edge in [
+
+        # Attempt Edge headless with robust flags
+        edge_paths = [
             r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
-        ]:
+        ]
+        tmp_user_dir = None
+        try:
+            import tempfile
+            tmp_user_dir = tempfile.mkdtemp(prefix="msedgeUser_")
+        except Exception:
+            pass
+
+        for edge in edge_paths:
             if not os.path.exists(edge):
                 continue
-            for user_dir in [None, r"C:\Temp\msedgeUser"]:
-                cmd = [
-                    edge, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-                    "--print-to-pdf=" + str(pdf_path),
-                ]
-                cmd.append(html_wrapper.resolve().as_uri())
-                if user_dir:
-                    cmd.extend(["--user-data-dir", user_dir])
-                try:
-                    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
-                    if proc.returncode == 0 and pdf_path.exists() and pdf_path.stat().st_size > 1000:
+            cmd = [
+                edge,
+                "--headless=new",
+                "--no-sandbox",
+                "--disable-gpu",
+                "--disable-dev-shm-usage",
+                "--no-pdf-header-footer",
+                f"--user-data-dir={tmp_user_dir}" if tmp_user_dir else "--user-data-dir=None",
+                "--print-to-pdf=" + str(pdf_path),
+                html_wrapper.resolve().as_uri(),
+            ]
+            try:
+                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+                if proc.returncode == 0 and pdf_path.exists() and pdf_path.stat().st_size > 1000:
+                    # Verify PDF starts with %PDF-
+                    with open(pdf_path, "rb") as fh:
+                        header = fh.read(4)
+                    if header[:4] == b"%PDF":
                         pdf_done = True
-                        break
-                except Exception as e:
-                    print(f"  [WARN] msedge failed: {e}")
-                if user_dir and os.path.isdir(user_dir):
-                    shutil.rmtree(user_dir, ignore_errors=True)
-            if pdf_done:
-                break
+                    else:
+                        print(f"  [WARN] PDF header incorrect for {doc_name}")
+                    break
+            except Exception as e:
+                print(f"  [WARN] msedge failed: {e}")
+            finally:
+                if tmp_user_dir and os.path.isdir(tmp_user_dir):
+                    shutil.rmtree(tmp_user_dir, ignore_errors=True)
+
+        # Fallback to weasyprint if Edge didn't succeed
+        if not pdf_done:
+            try:
+                import weasyprint
+                weasyprint.HTML(html_path=str(html_wrapper)).write_pdf(str(pdf_path))
+                # Verify header
+                with open(pdf_path, "rb") as fh:
+                    header = fh.read(4)
+                if header[:4] == b"%PDF":
+                    pdf_done = True
+                else:
+                    print(f"  [WARN] weasyprint produced invalid PDF for {doc_name}")
+            except Exception as e:
+                print(f"  [WARN] weasyprint unavailable/failed: {e}")
+
         if pdf_done:
             print(f"  [OK] {doc_name}.pdf written ({pdf_path.stat().st_size} bytes)")
         else:
