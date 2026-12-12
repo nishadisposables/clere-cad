@@ -227,7 +227,7 @@
   <text x="57.0" y="932.0" font-size="14" font-family="monospace">Fin Zone / Outward Shift:</text>
   <text x="406.0" y="932.0" font-size="14" font-family="monospace">70.0 / 25.0 mm</text>
   <text x="57.0" y="966.0" font-size="14" font-family="monospace">Spark Plug Bore Ø / Offset:</text>
-  <text x="406.0" y="966.0" font-size="14" font-family="monospace">Ø14.50 / 12.0 mm</text>
+  <text x="406.0" y="966.0" font-size="14" font-family="monospace">Ø14.5 / 12.0 mm</text>
 </g>
 <g id="title-block" clip-path="url(#viewport_titleblock)">
   <rect x="1013.0" y="770.0" width="537.0" height="312.0" fill="white" fill-opacity="0.95" stroke="#000" stroke-width="0.5"/>
@@ -267,6 +267,6 @@
 <line x1="1165.59" y1="120.00" x2="1189.59" y2="120.00" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>
 <line x1="1165.59" y1="310.00" x2="1189.59" y2="310.00" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>
 <line x1="1165.59" y1="120.00" x2="1165.59" y2="310.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="1159.59" y="215.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 1159.59 215.00)">BORE DIA 56.0 / FIN DIA 116.0 mm</text>
+<text x="1151.59" y="215.00" text-anchor="end" dominant-baseline="middle" font-size="10" font-family="monospace" transform="rotate(-90 1151.59 215.00)">BORE DIA 56.0 / FIN DIA 116.0 mm</text>
 </g>
 </svg>

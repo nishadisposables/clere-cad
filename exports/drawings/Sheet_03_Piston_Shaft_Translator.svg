@@ -395,7 +395,7 @@
   <text x="58.0" y="794.0" font-size="18" font-weight="bold" font-family="sans-serif">PARAMETRIC DIMENSION SCHEDULE</text>
   <line x1="56.0" y1="830.0" x2="990.0" y2="830.0" stroke="#999" stroke-width="0.5"/>
   <text x="57.0" y="864.0" font-size="14" font-family="monospace">Piston Ø / Length / Clearance:</text>
-  <text x="406.0" y="864.0" font-size="14" font-family="monospace">Ø55.70 / 48.0 / 0.15 mm</text>
+  <text x="406.0" y="864.0" font-size="14" font-family="monospace">Ø55.7 / 48.0 / 0.15 mm</text>
   <text x="57.0" y="898.0" font-size="14" font-family="monospace">Coupling Shaft Ø × Length:</text>
   <text x="406.0" y="898.0" font-size="14" font-family="monospace">Ø20.0 x 410.0 mm</text>
   <text x="57.0" y="932.0" font-size="14" font-family="monospace">Translator Core W × L:</text>
@@ -443,6 +443,6 @@
 <line x1="1166.00" y1="120.00" x2="1190.00" y2="120.00" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>
 <line x1="1166.00" y1="310.00" x2="1190.00" y2="310.00" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>
 <line x1="1166.00" y1="120.00" x2="1166.00" y2="310.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="1160.00" y="215.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 1160.00 215.00)">PISTON DIA 55.7 mm</text>
+<text x="1152.00" y="215.00" text-anchor="end" dominant-baseline="middle" font-size="10" font-family="monospace" transform="rotate(-90 1152.00 215.00)">PISTON DIA 55.7 mm</text>
 </g>
 </svg>
