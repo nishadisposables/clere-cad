@@ -23,7 +23,7 @@ _TOTAL_LEN = 2.0 * (abs(PARAMS["cylinder_A_inner_z"]) + PARAMS["liner_length"] +
 _CYL_LEN   = PARAMS["liner_length"]                                                                                 # 160.0
 _FIN_TIP_DIA = PARAMS["fin_tip_diameter"]                                                                           # 116.0
 _BORE_DIA    = PARAMS["bore_diameter"]                                                                              # 56.0
-_PISTON_DIA  = PARAMS["bore_diameter"] - PARAMS["piston_clearance_diametral"]                                        # 55.85
+_PISTON_DIA  = PARAMS["bore_diameter"] - 2.0 * PARAMS["piston_clearance_diametral"]                                       # 55.70
 _PCD_DIA     = 2.0 * PARAMS["tie_rod_pcd_radius"]                                                                   # 144.0
 _CASING_OD   = 2.0 * (PARAMS["fin_tip_diameter"] / 2.0 + PARAMS["casing_inner_gap"] + PARAMS["casing_wall_thickness"]) # 142.0
 _ENDPLATE_OD = 2.0 * (PARAMS["tie_rod_pcd_radius"] + PARAMS["end_plate_ear_radius"])                                # 166.0
@@ -165,7 +165,7 @@ def _add_dimension_lines(svg, view_bboxes, cfg, dim_labels=None):
     svg : str
         Already assembled A3 SVG (before adding dimensions).
     view_bboxes : dict
-        Mapping of view name -> (sx0, sy0, sx1, sy1) tuples.
+        Mapping of view name -> (sx0, sy0, sx1, sy1) tuples (tight projected bounds).
     cfg : dict
         Sheet configuration; must contain key "scale".
     dim_labels : dict or None
@@ -173,6 +173,8 @@ def _add_dimension_lines(svg, view_bboxes, cfg, dim_labels=None):
         If provided, uses those strings instead of pixel-span derived values.
     """
     extras = []
+    # Track which (view, orient) combos already have a dimension text to avoid duplicates
+    added = set()
     for vname, (sx0, sy0, sx1, sy1) in view_bboxes.items():
         if vname not in ("SideView", "EndView"):
             continue
@@ -184,18 +186,28 @@ def _add_dimension_lines(svg, view_bboxes, cfg, dim_labels=None):
         else:
             h_label = f"{w_mm:.1f} mm"
             v_label = f"{h_mm:.1f} mm"
-        # Horizontal dimension: below view
-        dim_y = sy1 + 24.0
-        cx = (sx0 + sx1) / 2.0
-        extras.append(f'<line x1="{sx0:.2f}" y1="{dim_y:.2f}" x2="{sx1:.2f}" y2="{dim_y:.2f}" stroke="#111" stroke-width="{DIM_STROKE_W}" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>')
-        extras.append(f'<text x="{cx:.2f}" y="{dim_y - 6:.2f}" text-anchor="middle" font-size="12" font-family="monospace">{escape_xml(h_label)}</text>')
-        # Vertical dimension: left of view
-        dim_x = sx0 - 24.0
-        cy = (sy0 + sy1) / 2.0
-        extras.append(f'<line x1="{dim_x:.2f}" y1="{sy0:.2f}" x2="{dim_x:.2f}" y2="{sy1:.2f}" stroke="#111" stroke-width="{DIM_STROKE_W}" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>')
-        extras.append(f'<text x="{dim_x - 6:.2f}" y="{cy:.2f}" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 {dim_x - 6:.2f} {cy:.2f})">{escape_xml(v_label)}</text>')
-        # Scale label
-        extras.append(f'<text x="{cx:.2f}" y="{dim_y + 18:.2f}" text-anchor="middle" font-size="10" font-family="monospace">Scale {escape_xml(cfg["scale_text"])}</text>')
+        # Horizontal dimension: below view – only add if not already added for this view
+        key_h = (vname, "H")
+        if key_h not in added:
+            dim_y = sy1 + 24.0
+            cx = (sx0 + sx1) / 2.0
+            extras.append(f'<line x1="{sx0:.2f}" y1="{dim_y:.2f}" x2="{sx1:.2f}" y2="{dim_y:.2f}" stroke="#111" stroke-width="{DIM_STROKE_W}" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>')
+            extras.append(f'<text x="{cx:.2f}" y="{dim_y - 6:.2f}" text-anchor="middle" font-size="12" font-family="monospace">{escape_xml(h_label)}</text>')
+            added.add(key_h)
+        # Vertical dimension: left of view – only add if not already added for this view
+        key_v = (vname, "V")
+        if key_v not in added:
+            dim_x = sx0 - 24.0
+            cy = (sy0 + sy1) / 2.0
+            extras.append(f'<line x1="{dim_x:.2f}" y1="{sy0:.2f}" x2="{dim_x:.2f}" y2="{sy1:.2f}" stroke="#111" stroke-width="{DIM_STROKE_W}" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>')
+            extras.append(f'<text x="{dim_x - 6:.2f}" y="{cy:.2f}" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 {dim_x - 6:.2f} {cy:.2f})">{escape_xml(v_label)}</text>')
+            added.add(key_v)
+        # Scale label: sit cleanly below the horizontal dim line, offset upward a little
+        if vname in (\"SideView\", \"EndView\"):
+            cx = (sx0 + sx1) / 2.0
+            # Place scale label above the horizontal dim line to avoid clipping
+            dim_y = sy1 + 24.0
+            extras.append(f'<text x="{cx:.2f}" y="{dim_y - 10:.2f}" text-anchor="middle" font-size="10" font-family="monospace">Scale {escape_xml(cfg["scale_text"])}</text>')
     # Add dimension markers to defs if not present
     if extras and "<marker id=\"dimArrow\"" not in svg:
         marker_def = (
@@ -227,18 +239,12 @@ SHEETS = [
             {"name": "IsoView", "direction": (0.577, -0.577, 0.577), "x": 334.0, "y": 160.0},
         ],
         "specs": [
-            ("Overall Length (End Plates)",
-             f"{2.0 * (abs(PARAMS['cylinder_A_inner_z']) + PARAMS['liner_length'] + PARAMS['end_plate_thickness']):.1f} mm"),
-            ("Cylinder Inner / Outer Z",
-             f"±{abs(PARAMS['cylinder_A_inner_z']):.1f} / ±{abs(PARAMS['cylinder_A_inner_z']) + PARAMS['liner_length']:.1f} mm"),
-            ("Stroke / Half-Stroke",
-             f"{PARAMS['stroke_length']:.1f} mm (±{0.5 * PARAMS['stroke_length']:.1f} mm)"),
-            ("Stator Length / Air Gap",
-             f"{PARAMS['stator_total_length']:.1f} mm / {PARAMS['stator_air_gap']:.2f} mm"),
-            ("Tie-Rod PCD (Ø / R)",
-             f"Ø{2.0 * PARAMS['tie_rod_pcd_radius']:.1f} mm (R{PARAMS['tie_rod_pcd_radius']:.1f} mm)"),
-            ("Spark Plug Station Z",
-             f"±{abs(PARAMS['cylinder_A_inner_z']) + PARAMS['liner_length'] - PARAMS['spark_plug_z_offset_from_outer']:.1f} mm"),
+            ("Overall Length (End Plates)", f"{_TOTAL_LEN:.1f} mm"),
+            ("Cylinder Inner / Outer Z", f"±{abs(PARAMS['cylinder_A_inner_z']):.1f} / ±{abs(PARAMS['cylinder_A_inner_z']) + PARAMS['liner_length']:.1f} mm"),
+            ("Stroke / Half-Stroke", f"{PARAMS['stroke_length']:.1f} mm (±{0.5 * PARAMS['stroke_length']:.1f} mm)"),
+            ("Stator Length / Air Gap", f"{PARAMS['stator_total_length']:.1f} mm / {PARAMS['stator_air_gap']:.2f} mm"),
+            ("Tie-Rod PCD (Ø / R)", f"Ø{_PCD_DIA:.1f} mm (R{PARAMS['tie_rod_pcd_radius']:.1f} mm)"),
+            ("Spark Plug Station Z", f"±{abs(PARAMS['cylinder_A_inner_z']) + PARAMS['liner_length'] - PARAMS['spark_plug_z_offset_from_outer']:.1f} mm"),
         ],
         "dim_labels": {
             "SideView": {
@@ -246,7 +252,6 @@ SHEETS = [
                 "vertical": f"DIA {max(_CASING_OD, _ENDPLATE_OD):.1f} mm",
             },
             "EndView": {
-                "horizontal": f"PCD DIA {_PCD_DIA:.1f} mm",
                 "vertical": f"PCD DIA {_PCD_DIA:.1f} mm",
             },
         },
@@ -281,7 +286,6 @@ SHEETS = [
                 "vertical": f"DIA {_FIN_TIP_DIA:.1f} mm",
             },
             "EndView": {
-                "horizontal": f"BORE DIA {_BORE_DIA:.1f} / FIN DIA {_FIN_TIP_DIA:.1f} mm",
                 "vertical": f"BORE DIA {_BORE_DIA:.1f} / FIN DIA {_FIN_TIP_DIA:.1f} mm",
             },
         },
@@ -304,11 +308,11 @@ SHEETS = [
             ("Piston Ø / Length / Clearance",
              f"Ø{PARAMS['bore_diameter'] - 2.0 * PARAMS['piston_clearance_diametral']:.2f} / {PARAMS['piston_length']:.1f} / {PARAMS['piston_clearance_diametral']:.2f} mm"),
             ("Coupling Shaft Ø × Length",
-             f"Ø{PARAMS['shaft_diameter']:.1f} × {PARAMS['shaft_length']:.1f} mm"),
+             f"Ø{PARAMS['shaft_diameter']:.1f} x {PARAMS['shaft_length']:.1f} mm"),
             ("Translator Core W × L",
-             f"{PARAMS['translator_core_width']:.1f}² × {PARAMS['translator_length']:.1f} mm"),
+             f"{PARAMS['translator_core_width']:.1f} x {PARAMS['translator_length']:.1f} mm"),
             ("Ceramic Barrier Ø × L",
-             f"Ø{PARAMS['ceramic_barrier_od']:.1f} × {PARAMS['ceramic_barrier_length']:.1f} mm"),
+             f"Ø{PARAMS['ceramic_barrier_od']:.1f} x {PARAMS['ceramic_barrier_length']:.1f} mm"),
             ("Magnet Stack",
              f"{PARAMS['magnet_layers']} layers × {PARAMS['magnet_layer_thickness']:.1f} mm ({PARAMS['magnet_pole_segments']} poles)"),
         ],
@@ -318,7 +322,6 @@ SHEETS = [
                 "vertical": f"DIA {_PISTON_DIA:.1f} mm",
             },
             "EndView": {
-                "horizontal": f"PISTON DIA {_PISTON_DIA:.1f} mm",
                 "vertical": f"PISTON DIA {_PISTON_DIA:.1f} mm",
             },
         },
@@ -341,7 +344,7 @@ SHEETS = [
             ("Stator Length / Segments",
              f"{PARAMS['stator_total_length']:.1f} mm / {PARAMS['coil_axial_segments']} seg"),
             ("Coil Radial × Width / Back Iron",
-             f"{PARAMS['coil_radial_thickness']:.1f} × {PARAMS['coil_width']:.1f} / {PARAMS['back_iron_thickness']:.1f} mm"),
+             f"{PARAMS['coil_radial_thickness']:.1f} x {PARAMS['coil_width']:.1f} / {PARAMS['back_iron_thickness']:.1f} mm"),
             ("Casing Wall / End Plate",
              f"{PARAMS['casing_wall_thickness']:.1f} / {PARAMS['end_plate_thickness']:.1f} mm"),
             ("Tie Rods / PCD Radius",
@@ -355,7 +358,6 @@ SHEETS = [
                 "vertical": f"DIA {_CASING_OD:.1f} mm",
             },
             "EndView": {
-                "horizontal": f"DIA {_CASING_OD:.1f} / PCD {_PCD_DIA:.1f} mm",
                 "vertical": f"DIA {_CASING_OD:.1f} / PCD {_PCD_DIA:.1f} mm",
             },
         },
@@ -406,11 +408,11 @@ def _build_title_block_svg(cfg, zone):
     row_h = ROW_H
     lines = ['<g id="title-block">']
     lines.append(f'  <rect x="{x+pad:.1f}" y="{y+pad:.1f}" width="{w-2*pad:.1f}" height="{h-2*pad:.1f}" fill="white" fill-opacity="0.95" stroke="#000" stroke-width="0.5"/>')
-    ty = y + pad + 24
-    lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_HDR}" font-weight="bold" font-family="sans-serif">{escape_xml("CLERE 3 kW Coupled Linear Engine")}</text>')
-    ty += 5.5
+    ty = y + pad + 30   # extra space to avoid title truncation
+    lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_HDR-2}" font-weight="bold" font-family="sans-serif">{escape_xml("CLERE 3 kW Coupled Linear Engine")}</text>')
+    ty += 7.0
     lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="sans-serif">{escape_xml(cfg["title"])}</text>')
-    ty += 6.0
+    ty += 8.0
     lines.append(f'  <line x1="{x+pad:.1f}" y1="{ty:.1f}" x2="{x+w-pad:.1f}" y2="{ty:.1f}" stroke="#000" stroke-width="0.4"/>')
     ty += row_h
     rows = [
