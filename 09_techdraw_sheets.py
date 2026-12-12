@@ -204,7 +204,7 @@ def _add_dimension_lines(svg, view_bboxes, cfg, dim_labels=None):
             dim_y = sy1 + 24.0
             cx = (sx0 + sx1) / 2.0
             extras.append(f'<line x1="{sx0:.2f}" y1="{dim_y:.2f}" x2="{sx1:.2f}" y2="{dim_y:.2f}" stroke="#111" stroke-width="{DIM_STROKE_W}" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>')
-            extras.append(f'<text x="{cx:.2f}" y="{dim_y - 6:.2f}" text-anchor="middle" font-size="12" font-family="monospace">{escape_xml(h_label)}</text>')
+            extras.append(f'<text x="{cx:.2f}" y="{dim_y - 6:.2f}" text-anchor="middle" font-size="12" font-family="Arial">{escape_xml(h_label)}</text>')
             added.add(key_h)
         # Vertical dimension: left of view – only add if not already added for this view
         key_v = (vname, "V")
@@ -256,17 +256,18 @@ def _add_dimension_lines(svg, view_bboxes, cfg, dim_labels=None):
             extras.append(f'<line x1="{dim_x:.2f}" y1="{vy0:.2f}" x2="{sx0:.2f}" y2="{vy0:.2f}" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>')
             extras.append(f'<line x1="{dim_x:.2f}" y1="{vy1:.2f}" x2="{sx0:.2f}" y2="{vy1:.2f}" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>')
             extras.append(f'<line x1="{dim_x:.2f}" y1="{vy0:.2f}" x2="{dim_x:.2f}" y2="{vy1:.2f}" stroke="#111" stroke-width="{DIM_STROKE_W}" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>')
-            # EndView label clipping guard: offset further left + smaller font on ALL sheets
-            _off = 14.0 if vname == "EndView" else 6.0
-            _fs = 10 if vname == "EndView" else 12
-            extras.append(f'<text x="{dim_x - _off:.2f}" y="{cy:.2f}" text-anchor="end" dominant-baseline="middle" font-size="{_fs}" font-family="monospace" transform="rotate(-90 {dim_x - _off:.2f} {cy:.2f})">{escape_xml(v_label)}</text>')
+            # EndView label clipping guard: offset further left (only on non-EndView sheets to avoid duplicate echo labels under schedule)
+            _off = 6.0
+            _fs = 12
+            if vname != "EndView":
+                extras.append(f'<text x="{dim_x - _off:.2f}" y="{cy:.2f}" text-anchor="end" dominant-baseline="middle" font-size="{_fs}" font-family="Arial" transform="rotate(-90 {dim_x - _off:.2f} {cy:.2f})">{escape_xml(v_label)}</text>')
             added.add(key_v)
         # Scale label: sit cleanly below the horizontal dim line, offset upward a little
         if key_h in added:
             cx = (sx0 + sx1) / 2.0
             # Place scale label above the horizontal dim line to avoid clipping
             dim_y = sy1 + 24.0
-            extras.append(f'<text x="{cx:.2f}" y="{dim_y + 14:.2f}" text-anchor="middle" font-size="10" font-family="monospace">Scale {escape_xml(cfg["scale_text"])}</text>')
+            extras.append(f'<text x="{cx:.2f}" y="{dim_y + 14:.2f}" text-anchor="middle" font-size="10" font-family="Arial">Scale {escape_xml(cfg["scale_text"])}</text>')
     # Add dimension markers to defs if not present
     if extras and "<marker id=\"dimArrow\"" not in svg:
         marker_def = (
@@ -466,15 +467,15 @@ def _build_spec_block_svg(cfg, zone):
     lines = ['<g id="spec-block" clip-path="url(#viewport_specblock)">']
     lines.append(f'  <rect x="{x+pad:.1f}" y="{y+pad:.1f}" width="{w-2*pad:.1f}" height="{box_h:.1f}" fill="white" fill-opacity="0.9" stroke="#999" stroke-width="0.5"/>')
     ty = y + pad + 24
-    lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_HDR}" font-weight="bold" font-family="sans-serif">{escape_xml(_sanitize_sched_text("PARAMETRIC DIMENSION SCHEDULE"))}</text>')
+    lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_HDR}" font-weight="bold" font-family="Arial">{escape_xml(_sanitize_sched_text("PARAMETRIC DIMENSION SCHEDULE"))}</text>')
     ty += ROW_H + 2.0
     lines.append(f'  <line x1="{x+pad:.1f}" y1="{ty:.1f}" x2="{x+w-pad:.1f}" y2="{ty:.1f}" stroke="#999" stroke-width="0.5"/>')
     ty += ROW_H
     for label, val in cfg["specs"]:
         if ty > y + h - pad - 3:
             break
-        lines.append(f'  <text x="{x+pad+1:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="monospace">{escape_xml(_sanitize_sched_text(label))}:</text>')
-        lines.append(f'  <text x="{x+pad+350:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="monospace">{escape_xml(_sanitize_sched_text(val))}</text>')
+        lines.append(f'  <text x="{x+pad+1:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="Arial">{escape_xml(_sanitize_sched_text(label))}:</text>')
+        lines.append(f'  <text x="{x+pad+350:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="Arial">{escape_xml(_sanitize_sched_text(val))}</text>')
         ty += ROW_H
     lines.append('</g>')
     return "\n".join(lines)
@@ -495,9 +496,9 @@ def _build_title_block_svg(cfg, zone):
     lines = ['<g id="title-block" clip-path="url(#viewport_titleblock)">']
     lines.append(f'  <rect x="{x+pad:.1f}" y="{y+pad:.1f}" width="{w-2*pad:.1f}" height="{h-2*pad:.1f}" fill="white" fill-opacity="0.95" stroke="#000" stroke-width="0.5"/>')
     ty = y + pad + 30   # extra space to avoid title truncation
-    lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_HDR-2}" font-weight="bold" font-family="sans-serif">{escape_xml("CLERE 3 kW Coupled Linear Engine")}</text>')
+    lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_HDR-2}" font-weight="bold" font-family="Arial">{escape_xml("CLERE 3 kW Coupled Linear Engine")}</text>')
     ty += 26.0
-    lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="sans-serif">{escape_xml(cfg["title"])}</text>')
+    lines.append(f'  <text x="{x+pad+2:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="Arial">{escape_xml(cfg["title"])}</text>')
     ty += 8.0
     lines.append(f'  <line x1="{x+pad:.1f}" y1="{ty:.1f}" x2="{x+w-pad:.1f}" y2="{ty:.1f}" stroke="#000" stroke-width="0.4"/>')
     ty += row_h
@@ -513,8 +514,8 @@ def _build_title_block_svg(cfg, zone):
     for label, val in rows:
         if ty > y + h - pad - 2:
             break
-        lines.append(f'  <text x="{x+pad+1:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="sans-serif">{escape_xml(_sanitize_sched_text(label))}:</text>')
-        lines.append(f'  <text x="{x+pad+col1_w:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="monospace">{escape_xml(_sanitize_sched_text(val))}</text>')
+        lines.append(f'  <text x="{x+pad+1:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="Arial">{escape_xml(_sanitize_sched_text(label))}:</text>')
+        lines.append(f'  <text x="{x+pad+col1_w:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="Arial">{escape_xml(_sanitize_sched_text(val))}</text>')
         ty += row_h
         lines.append(f'  <line x1="{x+pad:.1f}" y1="{ty:.1f}" x2="{x+w-pad:.1f}" y2="{ty:.1f}" stroke="#ccc" stroke-width="0.2"/>')
     lines.append('</g>')

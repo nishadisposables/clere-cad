@@ -135,57 +135,56 @@
   </g>
 <g id="spec-block" clip-path="url(#viewport_specblock)">
   <rect x="56.0" y="770.0" width="934.0" height="250.0" fill="white" fill-opacity="0.9" stroke="#999" stroke-width="0.5"/>
-  <text x="58.0" y="794.0" font-size="18" font-weight="bold" font-family="sans-serif">PARAMETRIC DIMENSION SCHEDULE</text>
+  <text x="58.0" y="794.0" font-size="18" font-weight="bold" font-family="Arial">PARAMETRIC DIMENSION SCHEDULE</text>
   <line x1="56.0" y1="830.0" x2="990.0" y2="830.0" stroke="#999" stroke-width="0.5"/>
-  <text x="57.0" y="864.0" font-size="14" font-family="monospace">Stator Length / Segments:</text>
-  <text x="406.0" y="864.0" font-size="14" font-family="monospace">118.0 mm / 6 seg</text>
-  <text x="57.0" y="898.0" font-size="14" font-family="monospace">Coil Radial × Width / Back Iron:</text>
-  <text x="406.0" y="898.0" font-size="14" font-family="monospace">14.0 x 34.0 / 6.0 mm</text>
-  <text x="57.0" y="932.0" font-size="14" font-family="monospace">Casing Wall / End Plate:</text>
-  <text x="406.0" y="932.0" font-size="14" font-family="monospace">8.0 / 10.0 mm</text>
-  <text x="57.0" y="966.0" font-size="14" font-family="monospace">Tie Rods / PCD Radius:</text>
-  <text x="406.0" y="966.0" font-size="14" font-family="monospace">4× Ø12.0 mm @ R72.0 mm</text>
-  <text x="57.0" y="1000.0" font-size="14" font-family="monospace">Exhaust BDC Clearance:</text>
-  <text x="406.0" y="1000.0" font-size="14" font-family="monospace">14.0 mm (BDC mode: True)</text>
+  <text x="57.0" y="864.0" font-size="14" font-family="Arial">Stator Length / Segments:</text>
+  <text x="406.0" y="864.0" font-size="14" font-family="Arial">118.0 mm / 6 seg</text>
+  <text x="57.0" y="898.0" font-size="14" font-family="Arial">Coil Radial × Width / Back Iron:</text>
+  <text x="406.0" y="898.0" font-size="14" font-family="Arial">14.0 x 34.0 / 6.0 mm</text>
+  <text x="57.0" y="932.0" font-size="14" font-family="Arial">Casing Wall / End Plate:</text>
+  <text x="406.0" y="932.0" font-size="14" font-family="Arial">8.0 / 10.0 mm</text>
+  <text x="57.0" y="966.0" font-size="14" font-family="Arial">Tie Rods / PCD Radius:</text>
+  <text x="406.0" y="966.0" font-size="14" font-family="Arial">4× Ø12.0 mm @ R72.0 mm</text>
+  <text x="57.0" y="1000.0" font-size="14" font-family="Arial">Exhaust BDC Clearance:</text>
+  <text x="406.0" y="1000.0" font-size="14" font-family="Arial">14.0 mm (BDC mode: True)</text>
 </g>
 <g id="title-block" clip-path="url(#viewport_titleblock)">
   <rect x="1013.0" y="770.0" width="537.0" height="312.0" fill="white" fill-opacity="0.95" stroke="#000" stroke-width="0.5"/>
-  <text x="1015.0" y="800.0" font-size="16" font-weight="bold" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine</text>
-  <text x="1015.0" y="826.0" font-size="14" font-family="sans-serif">CLERE 3 kW Coupled Linear Engine — Stator, Casing &amp; Exhaust</text>
+  <text x="1015.0" y="800.0" font-size="16" font-weight="bold" font-family="Arial">CLERE 3 kW Coupled Linear Engine</text>
+  <text x="1015.0" y="826.0" font-size="14" font-family="Arial">CLERE 3 kW Coupled Linear Engine — Stator, Casing &amp; Exhaust</text>
   <line x1="1013.0" y1="834.0" x2="1550.0" y2="834.0" stroke="#000" stroke-width="0.4"/>
-  <text x="1014.0" y="864.0" font-size="14" font-family="sans-serif">Drawing No.:</text>
-  <text x="1220.1" y="864.0" font-size="14" font-family="monospace">CLERE-DWG-04</text>
+  <text x="1014.0" y="864.0" font-size="14" font-family="Arial">Drawing No.:</text>
+  <text x="1220.1" y="864.0" font-size="14" font-family="Arial">CLERE-DWG-04</text>
   <line x1="1013.0" y1="894.0" x2="1550.0" y2="894.0" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="894.0" font-size="14" font-family="sans-serif">Drawn By:</text>
-  <text x="1220.1" y="894.0" font-size="14" font-family="monospace">Chandan Kumar</text>
+  <text x="1014.0" y="894.0" font-size="14" font-family="Arial">Drawn By:</text>
+  <text x="1220.1" y="894.0" font-size="14" font-family="Arial">Chandan Kumar</text>
   <line x1="1013.0" y1="924.0" x2="1550.0" y2="924.0" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="924.0" font-size="14" font-family="sans-serif">Org.:</text>
-  <text x="1220.1" y="924.0" font-size="14" font-family="monospace">CLERE R&amp;D</text>
+  <text x="1014.0" y="924.0" font-size="14" font-family="Arial">Org.:</text>
+  <text x="1220.1" y="924.0" font-size="14" font-family="Arial">CLERE R&amp;D</text>
   <line x1="1013.0" y1="954.0" x2="1550.0" y2="954.0" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="954.0" font-size="14" font-family="sans-serif">Scale:</text>
-  <text x="1220.1" y="954.0" font-size="14" font-family="monospace">1:2.86</text>
+  <text x="1014.0" y="954.0" font-size="14" font-family="Arial">Scale:</text>
+  <text x="1220.1" y="954.0" font-size="14" font-family="Arial">1:2.86</text>
   <line x1="1013.0" y1="984.0" x2="1550.0" y2="984.0" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="984.0" font-size="14" font-family="sans-serif">Sheet:</text>
-  <text x="1220.1" y="984.0" font-size="14" font-family="monospace">4 / 4</text>
+  <text x="1014.0" y="984.0" font-size="14" font-family="Arial">Sheet:</text>
+  <text x="1220.1" y="984.0" font-size="14" font-family="Arial">4 / 4</text>
   <line x1="1013.0" y1="1014.0" x2="1550.0" y2="1014.0" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="1014.0" font-size="14" font-family="sans-serif">Units:</text>
-  <text x="1220.1" y="1014.0" font-size="14" font-family="monospace">mm (ISO)</text>
+  <text x="1014.0" y="1014.0" font-size="14" font-family="Arial">Units:</text>
+  <text x="1220.1" y="1014.0" font-size="14" font-family="Arial">mm (ISO)</text>
   <line x1="1013.0" y1="1044.0" x2="1550.0" y2="1044.0" stroke="#ccc" stroke-width="0.2"/>
-  <text x="1014.0" y="1044.0" font-size="14" font-family="sans-serif">Date:</text>
-  <text x="1220.1" y="1044.0" font-size="14" font-family="monospace">2026-12-12</text>
+  <text x="1014.0" y="1044.0" font-size="14" font-family="Arial">Date:</text>
+  <text x="1220.1" y="1044.0" font-size="14" font-family="Arial">2026-12-12</text>
   <line x1="1013.0" y1="1074.0" x2="1550.0" y2="1074.0" stroke="#ccc" stroke-width="0.2"/>
 </g>
 <g id="dimensions">
 <line x1="100.00" y1="504.93" x2="860.00" y2="504.93" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="480.00" y="498.93" text-anchor="middle" font-size="12" font-family="monospace">625.0 mm</text>
+<text x="480.00" y="498.93" text-anchor="middle" font-size="12" font-family="Arial">625.0 mm</text>
 <line x1="76.00" y1="279.07" x2="100.00" y2="279.07" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>
 <line x1="76.00" y1="480.93" x2="100.00" y2="480.93" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>
 <line x1="76.00" y1="279.07" x2="76.00" y2="480.93" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="70.00" y="380.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 70.00 380.00)">DIA 142.0 mm</text>
-<text x="480.00" y="518.93" text-anchor="middle" font-size="10" font-family="monospace">Scale 1:2.86</text>
+<text x="70.00" y="380.00" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="Arial" transform="rotate(-90 70.00 380.00)">DIA 142.0 mm</text>
+<text x="480.00" y="518.93" text-anchor="middle" font-size="10" font-family="Arial">Scale 1:2.86</text>
 <line x1="1165.88" y1="120.00" x2="1189.88" y2="120.00" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>
 <line x1="1165.88" y1="310.00" x2="1189.88" y2="310.00" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>
 <line x1="1165.88" y1="120.00" x2="1165.88" y2="310.00" stroke="#111" stroke-width="1.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
-<text x="1151.88" y="215.00" text-anchor="end" dominant-baseline="middle" font-size="10" font-family="monospace" transform="rotate(-90 1151.88 215.00)">DIA 142.0 / PCD 144.0 mm</text>
 </g>
 </svg>
