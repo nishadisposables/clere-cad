@@ -157,6 +157,17 @@ def _build_view_polylines_unified(shape, vcfg):
             y = start_y + (v - v_min) * scale
             pts_svg.append(f"{x:.2f},{y:.2f}")
         if len(pts_svg) >= 2:
+            # Skip tiny disconnected micro-polylines (projected arcs)
+            if vcfg["name"] == "IsoView":
+                xs = []
+                ys = []
+                for pt in pts_svg:
+                    px, py = pt.split(',', 1)
+                    xs.append(float(px))
+                    ys.append(float(py))
+                diag = ((max(xs) - min(xs))**2 + (max(ys) - min(ys))**2) ** 0.5
+                if diag < 6.0:
+                    continue
             poly_str = (f'<polyline points=" {" ".join(pts_svg)} " '
                         f'stroke="#111111" stroke-width="{POLY_STROKE_W}" '
                         f'fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
