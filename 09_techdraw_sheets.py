@@ -31,7 +31,18 @@ _OUTER_DIA   = max(_CASING_OD, _ENDPLATE_OD)                                    
 _TRANSLATOR_TOTAL_LEN = 493.0  # side-view assembly length of Piston/Shaft/Translator sheet
 
 def escape_xml(s):
-    return saxutils.escape(str(s), {'"': '&quot;', "'": '&#39;'})
+    t = str(s)
+    # LaTeX / plain-text cleanup (schedule strings came from $...$ comments)
+    t = t.replace('\\emptyset', '\u00d8').replace('\\phi', '\u00d8')
+    t = t.replace('\\pm', '\u00b1')
+    t = t.replace('\\times', 'x')
+    t = t.replace('\\theta', '')
+    t = t.replace('$', '').replace('~', '')
+    # Zero-prefixed diameter artefacts (e.g. 0144.0 from &#slash;&#955; mangling)
+    import re as _re2
+    t = _re2.sub(r'(?<![0-9.])0(\d{2,3}\.\d+)', r'\1', t)
+    t = _re2.sub(r'(?<![0-9.])0(\d{1,2}\.\d+)', r'\1', t)
+    return saxutils.escape(t, {'"': '&quot;', "'": '&#39;'})
 
 def validate_svg(svg_text):
     try:
@@ -199,9 +210,28 @@ def _add_dimension_lines(svg, view_bboxes, cfg, dim_labels=None):
         key_v = (vname, "V")
         if key_v not in added and v_label is not None:
             dim_x = sx0 - 24.0
-            cy = (sy0 + sy1) / 2.0
-            extras.append(f'<line x1="{dim_x:.2f}" y1="{sy0:.2f}" x2="{dim_x:.2f}" y2="{sy1:.2f}" stroke="#111" stroke-width="{DIM_STROKE_W}" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>')
-            extras.append(f'<text x="{dim_x - 6:.2f}" y="{cy:.2f}" text-anchor="end" dominant-baseline="middle" font-size="12" font-family="monospace" transform="rotate(-90 {dim_x - 6:.2f} {cy:.2f})">{escape_xml(v_label)}</text>')
+            # Snap vertical arrow to projected geometry y-bounds (end-plate edges)
+            vy0 = sy0; vy1 = sy1
+            try:
+                import re as _re
+                _g_start = svg.find(f'<g id="{vname}"')
+                _g_end = svg.find('</g>', _g_start) if _g_start >= 0 else -1
+                if _g_start >= 0 and _g_end > _g_start:
+                    _seg = svg[_g_start:_g_end]
+                    _ys = [float(_y) for _p in _re.findall(r'<polyline[^>]*points="([^"]+)"', _seg) for _x, _y in (_pt.split(',') for _pt in _p.split()) if ',' in _pt]
+                    if _ys:
+                        vy0 = min(_ys); vy1 = max(_ys)
+            except Exception:
+                pass
+            cy = (vy0 + vy1) / 2.0
+            # Witness lines from end-plate edge (sx0) out to dimension line
+            extras.append(f'<line x1="{dim_x:.2f}" y1="{vy0:.2f}" x2="{sx0:.2f}" y2="{vy0:.2f}" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>')
+            extras.append(f'<line x1="{dim_x:.2f}" y1="{vy1:.2f}" x2="{sx0:.2f}" y2="{vy1:.2f}" stroke="#888" stroke-width="0.5" stroke-dasharray="3,2"/>')
+            extras.append(f'<line x1="{dim_x:.2f}" y1="{vy0:.2f}" x2="{dim_x:.2f}" y2="{vy1:.2f}" stroke="#111" stroke-width="{DIM_STROKE_W}" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>')
+            # EndView label clipping guard: offset further left + smaller font when needed
+            _off = 14.0 if vname == "EndView" and cfg.get("id") == "Sheet-04" else 6.0
+            _fs = 10 if vname == "EndView" and cfg.get("id") == "Sheet-04" else 12
+            extras.append(f'<text x="{dim_x - _off:.2f}" y="{cy:.2f}" text-anchor="end" dominant-baseline="middle" font-size="{_fs}" font-family="monospace" transform="rotate(-90 {dim_x - _off:.2f} {cy:.2f})">{escape_xml(v_label)}</text>')
             added.add(key_v)
         # Scale label: sit cleanly below the horizontal dim line, offset upward a little
         if key_h in added:
@@ -369,6 +399,19 @@ SHEETS = [
 # ==============================================================================
 # Compact 2-col spec block inside Zone D (SpecBlock)
 # ==============================================================================
+def _sanitize_sched_text(t):
+    t = str(t)
+    t = t.replace('\\emptyset', '\u00d8').replace('\\phi', '\u00d8')
+    t = t.replace('\\pm', '\u00b1')
+    t = t.replace('\\times', 'x')
+    t = t.replace('\\theta', '')
+    t = t.replace('$', '').replace('~', '')
+    import re as _re3
+    t = _re3.sub(r'(?<![0-9.])0(\d{2,3}\.\d+)', r'\1', t)
+    t = _re3.sub(r'(?<![0-9.])0(\d{1,2}\.\d+)', r'\1', t)
+    return t
+
+
 def _build_spec_block_svg(cfg, zone):
     """1600x1131: zone is (x0,y0,x1,y1) tuple; value col at +350, header +24."""
     w = zone[2] - zone[0]
@@ -389,8 +432,8 @@ def _build_spec_block_svg(cfg, zone):
     for label, val in cfg["specs"]:
         if ty > y + h - pad - 3:
             break
-        lines.append(f'  <text x="{x+pad+1:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="monospace">{escape_xml(label)}:</text>')
-        lines.append(f'  <text x="{x+pad+350:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="monospace">{escape_xml(val)}</text>')
+        lines.append(f'  <text x="{x+pad+1:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="monospace">{escape_xml(_sanitize_sched_text(label))}:</text>')
+        lines.append(f'  <text x="{x+pad+350:.1f}" y="{ty:.1f}" font-size="{FONT_SIZE_BODY}" font-family="monospace">{escape_xml(_sanitize_sched_text(val))}</text>')
         ty += ROW_H
     lines.append('</g>')
     return "\n".join(lines)
