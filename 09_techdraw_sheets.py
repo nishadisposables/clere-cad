@@ -226,22 +226,27 @@ def _add_dimension_lines(svg, view_bboxes, cfg, dim_labels=None):
                     _pts_all = [pt for _pp in _polys for pt in _pp]
                     _ys_all = [p[1] for p in _pts_all]
                     if vname == "SideView":
-                        _keep = []
-                        for _pp in _polys:
-                            _xs = [p[0] for p in _pp]
-                            _ysp = [p[1] for p in _pp]
-                            _span = max(_ysp) - min(_ysp)
-                            # end-plate flange verticals: in left x-window, NOT full-height stray marks
-                            if min(_xs) <= sx0 + 25.0 and _span < 0.85 * (sy1 - sy0):
-                                _keep.extend(_pp)
-                        if _keep:
-                            _ys = [p[1] for p in _keep]
-                        elif _ys_all:
-                            _ys = _ys_all
+                        if cfg.get("id") == "Sheet-01":
+                            # Sheet-01 end-plate filter: left x-window polylines only (end-plate flanges),
+                            # exclude full-height stray mark lines
+                            _keep = []
+                            for _pp in _polys:
+                                _xs = [p[0] for p in _pp]
+                                _ysp = [p[1] for p in _pp]
+                                _span = max(_ysp) - min(_ysp)
+                                if min(_xs) <= sx0 + 25.0 and _span < 0.85 * (sy1 - sy0):
+                                    _keep.extend(_pp)
+                            if _keep:
+                                _ys = [p[1] for p in _keep]
+                            elif _ys_all:
+                                _ys = _ys_all
+                            else:
+                                _ys = []
                         else:
-                            _ys = []
+                            # Part sheets: vertical dim spans full part diameter (all polylines)
+                            _ys = _ys_all if _ys_all else []
                     else:
-                        _ys = _ys_all
+                        _ys = _ys_all if _ys_all else []
                     if _ys:
                         vy0 = min(_ys); vy1 = max(_ys)
             except Exception:
